@@ -13,8 +13,8 @@
   <meta property="og:image:alt" content="今日待办的茶纸手账与小橘猫">
   <link rel="canonical" href="https://aoengs.github.io/todaycn/">
   <link rel="icon" type="image/png" href="/assets/todaycn-icon.png">
-  <link rel="stylesheet" href="/assets/dinggao.css?v=dg-1">
-  <script type="module" src="/assets/dinggao-motion.js?v=dg-1"></script>
+  <link rel="stylesheet" href="/assets/dinggao.css?v=dg-2">
+  <script type="module" src="/assets/dinggao-motion.js?v=dg-2"></script>
   <title>今日待办 · Mac 边缘纸笺 | WorkBailey</title>
 </head>
 <body>
@@ -26,10 +26,6 @@
         <span class="dg-brand-mark" aria-hidden="true"></span>
         <span>WorkBailey</span>
       </a>
-      <span class="dg-header-meta">
-        <span class="dg-pulse-dot" aria-hidden="true"></span>
-        <span>02 / 今日待办 · v1.1</span>
-      </span>
       <nav class="dg-nav" aria-label="主导航">
         <a href="/">作品集</a>
         <a href="/pomu/">pomu</a>
@@ -43,10 +39,10 @@
     <section class="dg-detail-hero" aria-labelledby="todaycn-title">
       <div>
         <div class="dg-detail-id">
-          <img src="/assets/todaycn-icon.png" width="52" height="52" alt="">
+          <img src="/assets/todaycn-icon.png" width="46" height="46" alt="">
           <div>
             <p class="dg-detail-name">今日待办</p>
-            <span class="dg-detail-sub">MACOS EDGE PAPER NOTE · 02</span>
+            <span class="dg-detail-sub">macOS 应用</span>
           </div>
         </div>
         <h1 id="todaycn-title">把今天<br>放在手边<span class="dg-period">。</span></h1>
@@ -92,10 +88,7 @@
     </section>
 
     <section class="dg-section" aria-labelledby="features-title">
-      <div class="dg-section-head">
-        <h2 id="features-title">把一天的事理顺</h2>
-        <span class="dg-section-index">01 / FEATURES</span>
-      </div>
+      <h2 id="features-title">把一天的事理顺</h2>
       <div class="dg-feature-grid">
         <div class="dg-feature-item">
           <span class="dg-feature-num">01</span>
@@ -136,33 +129,6 @@
         <p class="dg-install-note">这个预览版尚未经过 Apple 公证，首次打开时 macOS 可能会拦截。<a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener">查看 Apple 的说明 ↗</a></p>
       </div>
     </section>
-
-    <section class="dg-detail-dock-section" aria-label="快速切换产品">
-      <div class="glass-dock-deck" data-liquid-dock>
-        <div class="dock-deck-bar">
-          <span class="dock-deck-title">
-            <span class="dg-pulse-dot" aria-hidden="true"></span>
-            <span>WORKBAILEY DOCK</span>
-          </span>
-          <span class="dock-deck-telemetry">
-            <span>LENS <span class="dock-telemetry-val" data-dock-x>320.0 px</span></span>
-            <span>ACTIVE <span class="dock-telemetry-accent" data-dock-active>今日待办</span></span>
-          </span>
-        </div>
-        <div class="liquid-dock-shell">
-          <div class="liquid-dock-canvas-wrap">
-            <canvas class="liquid-dock-canvas" aria-hidden="true"></canvas>
-            <nav class="liquid-dock-links" aria-label="产品切换 Dock">
-              <a href="/" data-icon="home" data-label="作品集">作品集</a>
-              <a href="/pomu/" data-icon="pomu" data-label="pomu">pomu</a>
-              <a href="/todaycn/" data-icon="today" data-label="今日待办" aria-current="page">今日待办</a>
-              <a href="#install" data-icon="install" data-label="安装">安装</a>
-              <a href="https://github.com/aoengs" target="_blank" rel="noopener" data-icon="github" data-label="GitHub">GitHub</a>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="dg-footer">
@@ -178,5 +144,16 @@
       </div>
     </div>
   </footer>
+
+  <!-- Compact Floating WebGL2 Liquid Glass Dock -->
+  <div class="dg-floating-dock" data-floating-dock>
+    <canvas aria-hidden="true"></canvas>
+    <nav class="dg-floating-dock-links" aria-label="悬浮快捷导航">
+      <a href="/" data-icon="home" data-label="作品">作品</a>
+      <a href="/pomu/" data-icon="pomu" data-label="pomu">pomu</a>
+      <a href="/todaycn/" data-icon="today" data-label="今日待办" aria-current="page">今日待办</a>
+      <a href="#install" data-icon="install" data-label="安装">安装</a>
+    </nav>
+  </div>
 </body>
 </html>
