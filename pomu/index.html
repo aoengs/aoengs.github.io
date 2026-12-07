@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="pomu 是一只住在 Mac 桌面上的森林精灵。它会飞、会睡觉，也能收纳文件、设提醒和聊天。">
-  <meta name="theme-color" content="#151814">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:title" content="pomu · 住在 Mac 桌面的小精灵">
   <meta property="og:description" content="看 pomu 在 macOS 上的真实操作演示，下载适用于 Apple 芯片 Mac 的预览版。">
@@ -13,111 +13,188 @@
   <meta property="og:image:alt" content="戴着红帽的小精灵 pomu">
   <link rel="canonical" href="https://aoengs.github.io/pomu/">
   <link rel="icon" type="image/png" href="/assets/pomu-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=portfolio-1">
-  <link rel="stylesheet" href="/assets/studio.css?v=motion-1">
-  <script src="/assets/studio-motion.js" defer></script>
+  <link rel="stylesheet" href="/assets/dinggao.css?v=dg-1">
+  <script type="module" src="/assets/dinggao-motion.js?v=dg-1"></script>
   <title>pomu · Mac 桌面精灵 | WorkBailey</title>
 </head>
-<body class="studio-page pomu-page">
+<body>
   <a class="skip-link" href="#pomu">跳到产品</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="wordmark" href="/" aria-label="WorkBailey 首页">
-        <span class="brand-mark" aria-hidden="true"></span>
-        WorkBailey
+
+  <header class="dg-header">
+    <div class="container dg-header-inner">
+      <a class="dg-brand" href="/" aria-label="WorkBailey 首页">
+        <span class="dg-brand-mark" aria-hidden="true"></span>
+        <span>WorkBailey</span>
       </a>
-      <nav aria-label="主导航">
+      <span class="dg-header-meta">
+        <span class="dg-pulse-dot" aria-hidden="true"></span>
+        <span>01 / POMU · v0.50</span>
+      </span>
+      <nav class="dg-nav" aria-label="主导航">
         <a href="/">作品集</a>
         <a href="#demos">演示视频</a>
         <a href="#install">安装</a>
+        <a href="/todaycn/">今日待办</a>
       </nav>
     </div>
   </header>
 
   <main class="container" id="pomu">
-    <div class="hero detail-hero pomu-hero">
-      <div class="hero-copy">
-        <div class="product-id">
+    <section class="dg-detail-hero" aria-labelledby="pomu-hero-title">
+      <div>
+        <div class="dg-detail-id">
           <img src="/assets/pomu-icon.png" width="52" height="52" alt="">
           <div>
-            <p class="detail-product-name">pomu</p>
-            <span>macOS 桌面精灵</span>
+            <p class="dg-detail-name">pomu</p>
+            <span class="dg-detail-sub">MACOS DESKTOP SPRITE · 01</span>
           </div>
         </div>
-        <h1>桌面上，<br>住进一只精灵<span class="hero-period">。</span></h1>
-        <p class="hero-description">一只会飞、会在叶子上睡觉的桌面小精灵，也能帮你收纳文件和记提醒。</p>
-        <div class="hero-actions">
-          <a class="download-button" href="https://github.com/aoengs/aoengs.github.io/releases/download/pomu-v0.50-preview/pomu-0.50-arm64-preview.dmg">
-            <span class="download-mark" aria-hidden="true"></span>
-            下载 Mac 预览版
+        <h1 id="pomu-hero-title">桌面上，<br>住进一只精灵<span class="dg-period">。</span></h1>
+        <p class="dg-detail-desc">一只会飞、会在叶子上睡觉的桌面小精灵，也能帮你收纳文件和记提醒。</p>
+        <div class="dg-detail-actions">
+          <a class="dg-btn" href="https://github.com/aoengs/aoengs.github.io/releases/download/pomu-v0.50-preview/pomu-0.50-arm64-preview.dmg">
+            <span>下载 Mac 预览版</span>
+            <span class="dg-btn-meta">DMG · 76 MiB</span>
           </a>
-          <a class="text-link" href="#demos">观看演示 <span aria-hidden="true">↓</span></a>
+          <a class="dg-link" href="#demos">观看实机录屏 <span class="dg-btn-arrow" aria-hidden="true">↓</span></a>
         </div>
-        <p class="release-meta">v0.50 · Apple 芯片 · macOS 13+ · 尚未经过 Apple 公证</p>
+        <p class="dg-release-meta">v0.50 · Apple 芯片 · macOS 13+ · 尚未经过 Apple 公证</p>
       </div>
-      <figure class="pomu-stage" data-motion-scene>
-        <img src="/assets/pomu-idle.webp" width="512" height="512" alt="pomu 戴着红帽，穿棕色背带裤，背着四片透明翅膀" fetchpriority="high">
-      </figure>
-    </div>
 
-    <section class="features" id="demos" aria-labelledby="demos-title">
-      <h2 id="demos-title">pomu 实机录屏</h2>
-      <figure class="pomu-demo">
-        <video class="pomu-demo-video" src="/assets/pomu-screen-demo.mp4" poster="/assets/pomu-screen-demo-poster.webp"
-               width="1280" height="720" preload="none" muted playsinline controls
-               aria-label="pomu 在 macOS 上的拖动、圆盘菜单、飞行、睡醒和到点提醒录屏">
-          <a href="/assets/pomu-screen-demo.mp4">打开 MP4 演示视频</a>
-        </video>
-        <figcaption>在 macOS 上拖动 pomu、打开圆盘菜单，演示飞行、叶床睡眠和到点提醒。</figcaption>
+      <figure class="dg-specimen-stage" data-damped-stage>
+        <div class="dg-specimen-bg" aria-hidden="true"></div>
+        <div class="dg-specimen-glint" aria-hidden="true"></div>
+        <img class="dg-specimen-figure" src="/assets/pomu-idle.webp" width="512" height="512"
+             alt="pomu 戴着红帽，穿棕色背带裤，背着四片透明翅膀" fetchpriority="high">
+        <div class="dg-theater-hud" aria-hidden="true">
+          <span class="dg-hud-pill"><span class="dg-hud-dot"></span>SPECIMEN 01 · POMU IDLE</span>
+          <span class="dg-hud-cta">APPLE SILICON</span>
+        </div>
       </figure>
     </section>
 
-    <section class="features" aria-labelledby="features-title">
-      <h2 id="features-title">和 pomu 一起做点事</h2>
-      <div class="feature-grid">
-        <div class="feature">
+    <section class="dg-section" id="demos" aria-labelledby="demos-title">
+      <div class="dg-section-head">
+        <h2 id="demos-title">pomu 实机录屏</h2>
+        <span class="dg-section-index">01 / LIVE CAPTURE</span>
+      </div>
+
+      <figure class="dg-player" data-vernier-player>
+        <div class="dg-player-viewport">
+          <video class="dg-player-video is-16-9" src="/assets/pomu-screen-demo.mp4" poster="/assets/pomu-screen-demo-poster.webp"
+                 width="1280" height="720" preload="metadata" muted playsinline controls
+                 aria-label="pomu 在 macOS 上的拖动、圆盘菜单、飞行、睡醒和到点提醒录屏">
+            <a href="/assets/pomu-screen-demo.mp4">打开 MP4 演示视频</a>
+          </video>
+        </div>
+
+        <div class="dg-player-deck">
+          <div class="dg-player-bar">
+            <div class="dg-player-btn-group">
+              <button type="button" class="dg-icon-btn" data-player-toggle data-state="play">
+                <span data-player-label>播放演示</span>
+              </button>
+              <a class="dg-icon-btn" data-player-fullscreen href="/assets/pomu-screen-demo.mp4" target="_blank" rel="noopener">全屏 ↗</a>
+            </div>
+            <div class="dg-time-readout" aria-live="off">
+              <span data-player-current>00:00.0</span>
+              <span class="dg-time-total" data-player-total>/ 00:00.0</span>
+            </div>
+          </div>
+          <div class="vernier-canvas-wrap" role="group" aria-label="拖动精密游标时间轴控制播放进度">
+            <canvas class="vernier-canvas" aria-hidden="true"></canvas>
+          </div>
+          <p class="dg-demo-status" role="status" hidden>演示暂时无法播放，<a href="/assets/pomu-screen-demo.mp4">打开视频</a>。</p>
+        </div>
+        <figcaption class="dg-player-caption">在 macOS 上拖动 pomu、打开圆盘菜单，演示飞行、叶床睡眠和到点提醒。</figcaption>
+      </figure>
+    </section>
+
+    <section class="dg-section" aria-labelledby="features-title">
+      <div class="dg-section-head">
+        <h2 id="features-title">和 pomu 一起做点事</h2>
+        <span class="dg-section-index">02 / CAPABILITIES</span>
+      </div>
+      <div class="dg-feature-grid">
+        <div class="dg-feature-item">
+          <span class="dg-feature-num">01</span>
           <h3>把文件交给它</h3>
           <p>拖文件或文件夹给 pomu，它会移到本机的口袋文件夹。双击 pomu 就能打开口袋。</p>
         </div>
-        <div class="feature">
+        <div class="dg-feature-item">
+          <span class="dg-feature-num">02</span>
           <h3>让它到点来提醒</h3>
           <p>倒计时最短 5 秒，也能指定日期和时间。到点后，pomu 会带着备注来到鼠标旁，点它一下完成本次提醒。</p>
         </div>
-        <div class="feature">
+        <div class="dg-feature-item">
+          <span class="dg-feature-num">03</span>
           <h3>用快捷键聊两句</h3>
           <p>配置自己的 DeepSeek 密钥后，按 <kbd>⌘⌥K</kbd> 在 Dock 上方唤出精简输入框，pomu 会用桌面气泡回复。</p>
         </div>
       </div>
     </section>
 
-    <section class="install" id="install" aria-labelledby="install-title">
-      <div class="install-intro">
+    <section class="dg-install" id="install" aria-labelledby="install-title">
+      <div class="dg-install-intro">
         <h2 id="install-title">安装到 Mac</h2>
-        <p>v0.50 预览版 · Apple 芯片 · macOS 13 或更新版本</p>
-        <a class="download-button" href="https://github.com/aoengs/aoengs.github.io/releases/download/pomu-v0.50-preview/pomu-0.50-arm64-preview.dmg">
-          <span class="download-mark" aria-hidden="true"></span>
-          下载安装包 <span class="file-type">DMG · 76 MiB</span>
+        <p class="mono">v0.50 预览版 · Apple 芯片 · macOS 13+</p>
+        <a class="dg-btn" href="https://github.com/aoengs/aoengs.github.io/releases/download/pomu-v0.50-preview/pomu-0.50-arm64-preview.dmg">
+          <span>下载安装包</span>
+          <span class="dg-btn-meta">DMG · 76 MiB</span>
         </a>
-        <p class="release-meta"><a href="https://github.com/aoengs/aoengs.github.io/releases/download/pomu-v0.50-preview/pomu-0.50-arm64-preview.dmg.sha256">SHA-256 校验值</a></p>
+        <div>
+          <a class="dg-checksum-link" href="https://github.com/aoengs/aoengs.github.io/releases/download/pomu-v0.50-preview/pomu-0.50-arm64-preview.dmg.sha256">SHA-256 校验值 ↗</a>
+        </div>
       </div>
-      <div class="install-detail">
-        <ol>
+      <div>
+        <ol class="dg-install-steps">
           <li>打开下载的 DMG，把 pomu 拖进「应用程序」。</li>
           <li>从「应用程序」里打开 pomu，右键点击精灵查看圆盘菜单。</li>
           <li>想用 AI 聊天时，在「DeepSeek 设置」填写你自己的 API 密钥。发送消息时，近期对话也会提交给 DeepSeek。</li>
         </ol>
-        <p class="install-note">预览版使用开发签名，尚未经过 Apple 公证。macOS 默认安全检查可能拦截首次打开。<a href="https://support.apple.com/zh-cn/102445">查看 Apple 的安装说明 <span aria-hidden="true">↗</span></a></p>
+        <p class="dg-install-note">预览版使用开发签名，尚未经过 Apple 公证。macOS 默认安全检查可能拦截首次打开。<a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener">查看 Apple 的安装说明 ↗</a></p>
+      </div>
+    </section>
+
+    <section class="dg-detail-dock-section" aria-label="快速切换产品">
+      <div class="glass-dock-deck" data-liquid-dock>
+        <div class="dock-deck-bar">
+          <span class="dock-deck-title">
+            <span class="dg-pulse-dot" aria-hidden="true"></span>
+            <span>WORKBAILEY DOCK</span>
+          </span>
+          <span class="dock-deck-telemetry">
+            <span>LENS <span class="dock-telemetry-val" data-dock-x>320.0 px</span></span>
+            <span>ACTIVE <span class="dock-telemetry-accent" data-dock-active>pomu</span></span>
+          </span>
+        </div>
+        <div class="liquid-dock-shell">
+          <div class="liquid-dock-canvas-wrap">
+            <canvas class="liquid-dock-canvas" aria-hidden="true"></canvas>
+            <nav class="liquid-dock-links" aria-label="产品切换 Dock">
+              <a href="/" data-icon="home" data-label="作品集">作品集</a>
+              <a href="/pomu/" data-icon="pomu" data-label="pomu" aria-current="page">pomu</a>
+              <a href="/todaycn/" data-icon="today" data-label="今日待办">今日待办</a>
+              <a href="#install" data-icon="install" data-label="安装">安装</a>
+              <a href="https://github.com/aoengs" target="_blank" rel="noopener" data-icon="github" data-label="GitHub">GitHub</a>
+            </nav>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="wordmark" href="/" aria-label="WorkBailey 首页">
-        <span class="brand-mark" aria-hidden="true"></span>
-        WorkBailey
+  <footer class="dg-footer">
+    <div class="container dg-footer-inner">
+      <a class="dg-brand" href="/" aria-label="WorkBailey 首页">
+        <span class="dg-brand-mark" aria-hidden="true"></span>
+        <span>WorkBailey</span>
       </a>
-      <a href="https://github.com/aoengs">GitHub @aoengs <span aria-hidden="true">↗</span></a>
+      <div class="dg-footer-links">
+        <a href="/">作品集</a>
+        <a href="/todaycn/">今日待办</a>
+        <a href="https://github.com/aoengs" target="_blank" rel="noopener">GitHub @aoengs <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </footer>
 </body>
