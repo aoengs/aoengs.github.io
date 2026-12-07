@@ -1,6 +1,6 @@
-# WorkBailey 产品网站
+# WorkBailey 作品集
 
-[WorkBailey 产品与下载](https://aoengs.github.io/)由 GitHub Pages 托管，发布源为 `main` 分支根目录。
+[WorkBailey](https://aoengs.github.io/)由 GitHub Pages 托管，发布源为 `main` 分支根目录。
 
 ## 本地预览
 
@@ -8,6 +8,7 @@
 
 ## 更新产品
 
-- 更新今日待办时，把带版本号的安装包和 SHA-256 校验文件放进 `downloads/`，同步修改 `index.html` 里的链接、版本、架构、大小和 Apple 公证状态。
-- 首页以 `<article id="todaycn">` 组织今日待办的介绍。新增产品可以复用介绍和安装区的结构，使用独立产品路径，或在首页 `#products` 里加入另一个产品入口。
-- 共享样式在 `assets/site.css`。产品截图和图标放在 `assets/`，公开截图使用示例任务。
+- 首页 `index.html` 的 `#products` 是作品入口。新增作品时，可在产品目录下建一页，再在首页增加卡片。
+- 「今日待办」在 `todaycn/index.html`，pomu 在 `pomu/index.html`。共享样式在 `assets/site.css`，作品目录和 pomu 的样式在 `assets/portfolio.css`。公开截图和演示素材放在 `assets/`。
+- 更新安装包时，使用带版本号和架构的文件名，核对最低系统版本与 Apple 公证状态。「今日待办」的现有安装包在 `downloads/`。pomu 的 DMG 和 SHA-256 文件放在本仓库的 GitHub Releases。发版后同步更新产品页的下载链接和首页的版本信息。
+- pomu 当前分发为 Apple 芯片版 DMG。Mac App Store 之外的正式版应使用 Developer ID Application 签名并完成 Apple 公证。
