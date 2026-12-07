@@ -188,12 +188,31 @@
   font-size: 14px;
   font-weight: 690;
   text-decoration: none;
-  transition: background .2s ease;
+  transition: background .2s ease, scale .16s ease;
 }
 
 .studio-button:hover,
 .studio-page .download-button:hover {
   background: var(--green-hover);
+}
+
+.studio-button:active,
+.studio-page .download-button:active {
+  scale: .97;
+}
+
+.studio-button span[aria-hidden],
+.studio-link span[aria-hidden],
+.studio-page .hero-actions .text-link span[aria-hidden] {
+  transition: translate .2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .studio-button:hover span[aria-hidden],
+  .studio-link:hover span[aria-hidden],
+  .studio-page .hero-actions .text-link:hover span[aria-hidden] {
+    translate: 3px 0;
+  }
 }
 
 .studio-link,
@@ -237,22 +256,36 @@
 
 .pomu-stage {
   min-height: clamp(330px, 37vw, 505px);
-  background:
-    linear-gradient(90deg, #10191126, transparent 32%, transparent 72%, #10191124),
-    url("/assets/pomu-woodland.webp") center 60% / cover no-repeat,
-    radial-gradient(ellipse at 55% 40%, #71865e, #2c3b29 52%, #131d15 90%);
+  background: #1d251a;
+}
+
+.pomu-stage::before,
+.pomu-stage::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
 }
 
 .pomu-stage::before {
-  position: absolute;
+  z-index: -2;
+  inset: -4%;
+  background:
+    radial-gradient(ellipse 23% 7% at 50% 84%, #11170eaa, transparent 82%),
+    url("/assets/pomu-woodland.webp") center 60% / cover no-repeat,
+    radial-gradient(ellipse at 55% 40%, #71865e, #2c3b29 52%, #131d15 90%);
+  transform: translate3d(calc(var(--scene-x, 0) * -9px), calc(var(--scene-y, 0) * -6px), 0);
+}
+
+.pomu-stage::after {
   z-index: -1;
-  left: 25%;
-  bottom: 11%;
-  width: 52%;
-  height: 13%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, #0e120de0, transparent 71%);
-  content: "";
+  inset: -10%;
+  background:
+    radial-gradient(ellipse at 55% 46%, #ffe4a255, transparent 42%),
+    radial-gradient(circle at 44% 35%, #ffe9a8b3 0 1px, transparent 3px),
+    radial-gradient(circle at 67% 54%, #ededa1a0 0 1px, transparent 3px),
+    radial-gradient(circle at 34% 66%, #f4dd91a0 0 1px, transparent 3px);
+  opacity: calc(var(--scene-glow, 0) * .64);
+  transform: translate3d(calc(var(--scene-x, 0) * 65px), calc(var(--scene-y, 0) * 45px), 0);
 }
 
 .pomu-stage img {
@@ -264,11 +297,21 @@
   margin: auto;
   filter: drop-shadow(0 17px 27px #10150e7a);
   object-fit: contain;
-  transition: transform .45s cubic-bezier(.2, .65, .25, 1);
+  transform:
+    translate3d(calc(var(--scene-x, 0) * 13px), calc(var(--scene-y, 0) * 9px), 0)
+    rotate(calc(var(--scene-x, 0) * 1.5deg))
+    scale(calc(1 + var(--scene-glow, 0) * .018));
 }
 
-.project-art:hover img {
-  transform: scale(1.04);
+.pomu-stage.scene-in-view img {
+  animation: pomu-float 4.5s ease-in-out;
+}
+
+@keyframes pomu-float {
+  0%, 100% { translate: 0 0; }
+  26% { translate: 0 -12px; }
+  54% { translate: 0 -2px; }
+  77% { translate: 0 -8px; }
 }
 
 .today-art {
@@ -283,7 +326,10 @@
   border: clamp(3px, .55vw, 8px) solid #1c1e17;
   border-radius: 12px;
   box-shadow: 0 21px 31px #211b136b, 0 0 0 1px #e8d8a65e;
-  transition: transform .45s cubic-bezier(.2, .65, .25, 1);
+  transform:
+    translate3d(calc(var(--scene-x, 0) * 6px), calc(var(--scene-y, 0) * 4px), 0)
+    rotate(calc(var(--scene-x, 0) * .65deg))
+    scale(calc(1 + var(--scene-glow, 0) * .017));
 }
 
 .today-page {
@@ -489,11 +535,32 @@
 
 @media (prefers-reduced-motion: reduce) {
   .studio-page *,
-  .studio-page *::before {
+  .studio-page *::before,
+  .studio-page *::after {
     transition: none;
   }
 
-  .project-art:hover img {
+  .pomu-stage.scene-in-view img {
+    animation: none;
+  }
+
+  .pomu-stage::before,
+  .pomu-stage::after,
+  .pomu-stage img,
+  .today-art img {
     transform: none;
+  }
+
+  .pomu-stage::after {
+    opacity: 0;
+  }
+
+  .studio-button:active,
+  .studio-page .download-button:active {
+    scale: 1;
+  }
+
+  .studio-page a:hover span[aria-hidden] {
+    translate: none;
   }
 }
