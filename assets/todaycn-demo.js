@@ -85,3 +85,10 @@ video.addEventListener("error", () => {
 video.controls = false;
 controls.hidden = false;
 updateControls();
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  video.play().catch(() => {
+    // Browsers can require a click even for muted playback.
+    updateControls();
+  });
+}

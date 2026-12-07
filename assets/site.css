@@ -265,15 +265,6 @@ h1, h2, h3, p, figure {
   margin-inline: 4px;
 }
 
-.showcase {
-  padding: clamp(20px, 3.25vw, 44px) clamp(14px, 2.1vw, 27px) 16px;
-  border: 1px solid #ddd0b4;
-  border-radius: 21px;
-  background:
-    radial-gradient(ellipse at 23% 0, #fff9e8 0, transparent 71%),
-    linear-gradient(145deg, #eee7d4, #dce0ca);
-}
-
 .laptop {
   --bezel: clamp(5px, .72vw, 9px);
   --lid-radius: clamp(9px, 1.7vw, 19px);
@@ -355,7 +346,8 @@ h1, h2, h3, p, figure {
   display: flex;
   align-items: center;
   gap: clamp(8px, 1.2vw, 15px);
-  margin: 18px auto 0;
+  width: 92.5%;
+  margin: 20px auto 0;
   padding-inline: 1px;
   font-size: 13px;
 }
@@ -679,13 +671,8 @@ h2 {
     margin-top: 19px;
   }
 
-  .showcase {
-    padding: 21px 12px 12px;
-    border-radius: 15px;
-  }
-
   .demo-controls:not([hidden]) {
-    margin-top: 13px;
+    margin-top: 16px;
   }
 
   .demo-toggle,
