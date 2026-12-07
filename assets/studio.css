@@ -314,13 +314,33 @@
   77% { translate: 0 -8px; }
 }
 
+.project-preview {
+  display: block;
+  pointer-events: none;
+}
+
+.pomu-stage.preview-stage {
+  align-self: stretch;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+
+.preview-stage .project-preview {
+  width: 100%;
+  height: auto;
+}
+
+.studio-home .project-card-pomu .project-copy {
+  padding-block: clamp(20px, 1.45vw, 24px);
+}
+
 .today-art {
   min-height: 350px;
   padding: 8% 11%;
   background: radial-gradient(ellipse at 49% 33%, #a99a66, #655b3e 64%, #3b3524);
 }
 
-.today-art img {
+.today-art :is(img, video) {
   width: 100%;
   height: auto;
   border: clamp(3px, .55vw, 8px) solid #1c1e17;
@@ -547,7 +567,7 @@
   .pomu-stage::before,
   .pomu-stage::after,
   .pomu-stage img,
-  .today-art img {
+  .today-art :is(img, video) {
     transform: none;
   }
 

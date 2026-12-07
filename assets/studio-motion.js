@@ -83,3 +83,25 @@ for (const scene of motionScenes) {
   followPointer(scene);
   if (scene.classList.contains("pomu-stage")) firstView.observe(scene);
 }
+
+for (const preview of document.querySelectorAll(".project-preview")) {
+  // Pause previews outside the viewport or when motion is disabled.
+  preview.autoplay = false;
+  let inView = false;
+
+  function syncPlayback() {
+    if (inView && !document.hidden && !reducedMotion.matches) {
+      if (preview.paused) preview.play().catch(() => {});
+    } else {
+      preview.pause();
+    }
+  }
+
+  const visibility = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    syncPlayback();
+  });
+  visibility.observe(preview);
+  document.addEventListener("visibilitychange", syncPlayback);
+  reducedMotion.addEventListener("change", syncPlayback);
+}
