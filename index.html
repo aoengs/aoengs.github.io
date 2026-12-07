@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="WorkBailey 独立作品集。浏览今日待办、pomu 等 Mac 应用，查看演示并下载安装包。">
-  <meta name="theme-color" content="#faf7ee">
+  <meta name="description" content="WorkBailey 独立作品集。浏览 pomu、今日待办等 Mac 应用，查看演示并下载安装包。">
+  <meta name="theme-color" content="#151814">
   <meta property="og:type" content="website">
   <meta property="og:title" content="WorkBailey · Mac 应用作品集">
   <meta property="og:description" content="从屏幕边的一张待办纸笺，到住在桌面上的一只小精灵。">
@@ -13,10 +13,10 @@
   <link rel="canonical" href="https://aoengs.github.io/">
   <link rel="icon" type="image/png" href="/assets/todaycn-icon.png">
   <link rel="stylesheet" href="/assets/site.css?v=portfolio-1">
-  <link rel="stylesheet" href="/assets/portfolio.css?v=1">
+  <link rel="stylesheet" href="/assets/studio.css">
   <title>WorkBailey · Mac 应用作品集</title>
 </head>
-<body>
+<body class="studio-page studio-home">
   <a class="skip-link" href="#products">跳到作品</a>
   <header class="site-header">
     <div class="container header-inner">
@@ -33,48 +33,49 @@
 
   <main class="container">
     <section class="portfolio-intro" aria-labelledby="portfolio-title">
-      <p class="portfolio-label">独立作品集</p>
-      <h1 id="portfolio-title">给 Mac 做的小应用<span>。</span></h1>
-      <p>从屏幕边的一张待办纸笺，到住在桌面上的一只小精灵。</p>
+      <div>
+        <p class="studio-kicker">独立作品集</p>
+        <h1 id="portfolio-title">给 Mac 做的小应用<span>。</span></h1>
+      </div>
+      <p class="portfolio-description">从屏幕边的一张待办纸笺，<br>到住在桌面上的一只小精灵。</p>
     </section>
 
     <section class="product-grid" id="products" aria-label="Mac 应用">
-      <article class="product-card" id="todaycn" aria-labelledby="todaycn-title">
-        <a class="product-visual today-visual" href="/todaycn/" aria-label="查看今日待办">
-          <img src="/assets/todaycn-demo-poster.webp?v=dock-flight" width="1512" height="982" alt="今日待办贴在 Mac 桌面右侧">
-        </a>
-        <div class="product-body">
-          <div class="product-heading">
-            <img src="/assets/todaycn-icon.png" width="48" height="48" alt="">
-            <div>
-              <h2 id="todaycn-title"><a href="/todaycn/">今日待办</a></h2>
-              <p>待办与提醒 · v1.1 预览版</p>
-            </div>
+      <article class="project-card project-card-pomu" id="pomu" aria-labelledby="pomu-title">
+        <div class="project-copy">
+          <div class="product-id">
+            <img src="/assets/pomu-icon.png" width="44" height="44" alt="">
+            <span>桌面精灵</span>
           </div>
-          <p>在屏幕边缘放一张中文待办纸笺，用纸团或纸飞机提醒自己。</p>
-          <div class="product-actions" id="install">
-            <a class="text-link" href="/todaycn/">查看产品 <span aria-hidden="true">↗</span></a>
-            <a class="text-link secondary-link" href="/todaycn/#install">下载与安装 <span aria-hidden="true">→</span></a>
+          <h2 class="pomu-name" id="pomu-title"><a href="/pomu/">pomu</a></h2>
+          <p class="project-description">一只会飞、会在叶子上睡觉的桌面小精灵，也能帮你收纳文件和记提醒。</p>
+          <div class="project-actions">
+            <a class="studio-button" href="/pomu/">查看产品 <span aria-hidden="true">↗</span></a>
+            <a class="studio-link" href="/pomu/#install">下载与安装 <span aria-hidden="true">→</span></a>
           </div>
+          <p class="project-version">macOS · v0.50 预览版</p>
         </div>
-      </article>
-      <article class="product-card" id="pomu" aria-labelledby="pomu-title">
-        <a class="product-visual pomu-visual" href="/pomu/" aria-label="查看 pomu">
-          <img src="/assets/pomu-idle.webp" width="512" height="512" alt="戴红帽、穿棕色背带裤的小精灵 pomu">
+        <a class="pomu-stage project-art" href="/pomu/" aria-label="查看 pomu">
+          <img src="/assets/pomu-idle.webp" width="512" height="512" alt="戴红帽、穿棕色背带裤的小精灵 pomu" fetchpriority="high">
         </a>
-        <div class="product-body">
-          <div class="product-heading">
-            <img src="/assets/pomu-icon.png" width="48" height="48" alt="">
-            <div>
-              <h2 id="pomu-title"><a href="/pomu/">pomu</a></h2>
-              <p>桌面精灵 · v0.50 预览版</p>
-            </div>
+      </article>
+
+      <article class="project-card project-card-today" id="todaycn" aria-labelledby="todaycn-title">
+        <a class="project-art today-art" href="/todaycn/" aria-label="查看今日待办">
+          <img src="/assets/todaycn-demo-poster.webp?v=dock-flight" width="1512" height="982" alt="今日待办贴在 Mac 桌面的屏幕边缘" loading="lazy">
+        </a>
+        <div class="project-copy">
+          <div class="product-id">
+            <img src="/assets/todaycn-icon.png" width="44" height="44" alt="">
+            <span>待办与提醒</span>
           </div>
-          <p>一只会飞、会在叶子上睡觉的小精灵，也能帮你收纳文件和记提醒。</p>
-          <div class="product-actions">
-            <a class="text-link" href="/pomu/">查看产品 <span aria-hidden="true">↗</span></a>
-            <a class="text-link secondary-link" href="/pomu/#install">下载与安装 <span aria-hidden="true">→</span></a>
+          <h2 id="todaycn-title"><a href="/todaycn/">今日待办</a></h2>
+          <p class="project-description">在屏幕边缘放一张中文待办纸笺，用纸团或纸飞机提醒自己。</p>
+          <div class="project-actions" id="install">
+            <a class="studio-button" href="/todaycn/">查看产品 <span aria-hidden="true">↗</span></a>
+            <a class="studio-link" href="/todaycn/#install">下载与安装 <span aria-hidden="true">→</span></a>
           </div>
+          <p class="project-version">macOS · v1.1 预览版</p>
         </div>
       </article>
     </section>
