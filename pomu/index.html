@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="pomu 是一只住在 Mac 桌面上的森林精灵。它会飞、会睡觉，也能收纳文件、设提醒和聊天。">
+  <meta name="theme-color" content="#faf7ee">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="pomu · 住在 Mac 桌面的小精灵">
+  <meta property="og:description" content="看看 pomu 飞行、睡觉的样子，下载适用于 Apple 芯片 Mac 的预览版。">
+  <meta property="og:url" content="https://aoengs.github.io/pomu/">
+  <meta property="og:image" content="https://aoengs.github.io/assets/pomu-idle.webp">
+  <meta property="og:image:alt" content="戴着红帽的小精灵 pomu">
+  <link rel="canonical" href="https://aoengs.github.io/pomu/">
+  <link rel="icon" type="image/png" href="/assets/pomu-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=portfolio-1">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=1">
+  <title>pomu · Mac 桌面精灵 | WorkBailey</title>
+</head>
+<body class="pomu-page">
+  <a class="skip-link" href="#pomu">跳到产品</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="/" aria-label="WorkBailey 首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        WorkBailey
+      </a>
+      <nav aria-label="主导航">
+        <a href="/">作品集</a>
+        <a href="#demos">动画演示</a>
+        <a href="#install">安装</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="pomu">
+    <div class="hero pomu-hero">
+      <div class="hero-copy">
+        <div class="product-id">
+          <img src="/assets/pomu-icon.png" width="52" height="52" alt="">
+          <div>
+            <p>pomu</p>
+            <span>macOS 桌面精灵</span>
+          </div>
+        </div>
+        <h1>桌面上，<br>住进一只精灵<span class="hero-period">。</span></h1>
+        <p class="hero-description">pomu 会飞过屏幕，也会躺在叶子上小睡。把文件交给它，或请它到点提醒你。</p>
+        <div class="hero-actions">
+          <a class="download-button" href="https://github.com/aoengs/aoengs.github.io/releases/download/pomu-v0.50-preview/pomu-0.50-arm64-preview.dmg">
+            <span class="download-mark" aria-hidden="true"></span>
+            下载 Mac 预览版
+          </a>
+          <a class="text-link" href="#install">安装说明 <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="release-meta">v0.50 · Apple 芯片 · macOS 13+ · 尚未经过 Apple 公证</p>
+      </div>
+      <figure class="pomu-visual pomu-stage">
+        <img src="/assets/pomu-idle.webp" width="512" height="512" alt="pomu 戴着红帽，穿棕色背带裤，背着四片透明翅膀">
+      </figure>
+    </div>
+
+    <section class="features" id="demos" aria-labelledby="demos-title">
+      <h2 id="demos-title">看看 pomu 怎么动</h2>
+      <div class="motion-grid">
+        <figure class="motion-tile">
+          <video src="/assets/pomu-flight.mp4" poster="/assets/pomu-flight-poster.webp" preload="none" muted playsinline controls aria-label="pomu 起飞、振翅和降落的动画演示">
+            <a href="/assets/pomu-flight.mp4">打开飞行动画</a>
+          </video>
+          <figcaption>
+            <h3>飞过桌面</h3>
+            <p>可以在当前屏幕四处飞，拖到边缘还会探头偷看。</p>
+          </figcaption>
+        </figure>
+        <figure class="motion-tile">
+          <video src="/assets/pomu-sleep.mp4" poster="/assets/pomu-sleep-poster.webp" preload="none" muted playsinline controls aria-label="pomu 躺上叶床、睡觉和伸懒腰的动画演示">
+            <a href="/assets/pomu-sleep.mp4">打开睡眠动画</a>
+          </video>
+          <figcaption>
+            <h3>在叶子上小睡</h3>
+            <p>困了就躺上叶床。睡着时也可以轻轻拖到别处。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="features" aria-labelledby="features-title">
+      <h2 id="features-title">和 pomu 一起做点事</h2>
+      <div class="feature-grid">
+        <div class="feature">
+          <h3>把文件交给它</h3>
+          <p>拖文件或文件夹给 pomu，它会移到本机的口袋文件夹。双击 pomu 就能打开口袋。</p>
+        </div>
+        <div class="feature">
+          <h3>让它到点来提醒</h3>
+          <p>倒计时最短 5 秒，也能指定日期和时间。到点后，pomu 会带着备注来到鼠标旁，点它一下完成本次提醒。</p>
+        </div>
+        <div class="feature">
+          <h3>用快捷键聊两句</h3>
+          <p>配置自己的 DeepSeek 密钥后，按 <kbd>⌘⌥K</kbd> 在 Dock 上方唤出精简输入框，pomu 会用桌面气泡回复。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div class="install-intro">
+        <h2 id="install-title">安装到 Mac</h2>
+        <p>v0.50 预览版 · Apple 芯片 · macOS 13 或更新版本</p>
+        <a class="download-button" href="https://github.com/aoengs/aoengs.github.io/releases/download/pomu-v0.50-preview/pomu-0.50-arm64-preview.dmg">
+          <span class="download-mark" aria-hidden="true"></span>
+          下载安装包 <span class="file-type">DMG · 76 MiB</span>
+        </a>
+        <p class="release-meta"><a href="https://github.com/aoengs/aoengs.github.io/releases/download/pomu-v0.50-preview/pomu-0.50-arm64-preview.dmg.sha256">SHA-256 校验值</a></p>
+      </div>
+      <div class="install-detail">
+        <ol>
+          <li>打开下载的 DMG，把 pomu 拖进「应用程序」。</li>
+          <li>从「应用程序」里打开 pomu，右键点击精灵查看圆盘菜单。</li>
+          <li>想用 AI 聊天时，在「DeepSeek 设置」填写你自己的 API 密钥。发送消息时，近期对话也会提交给 DeepSeek。</li>
+        </ol>
+        <p class="install-note">预览版使用开发签名，尚未经过 Apple 公证。macOS 默认安全检查可能拦截首次打开。<a href="https://support.apple.com/zh-cn/102445">查看 Apple 的安装说明 <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark" href="/" aria-label="WorkBailey 首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        WorkBailey
+      </a>
+      <a href="https://github.com/aoengs">GitHub @aoengs <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
