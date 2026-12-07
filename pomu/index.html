@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="pomu 是一只住在 Mac 桌面上的森林精灵。它会飞、会睡觉，也能收纳文件、设提醒和聊天。">
-  <meta name="theme-color" content="#faf7ee">
+  <meta name="theme-color" content="#151814">
   <meta property="og:type" content="website">
   <meta property="og:title" content="pomu · 住在 Mac 桌面的小精灵">
   <meta property="og:description" content="看看 pomu 飞行、睡觉的样子，下载适用于 Apple 芯片 Mac 的预览版。">
@@ -14,10 +14,10 @@
   <link rel="canonical" href="https://aoengs.github.io/pomu/">
   <link rel="icon" type="image/png" href="/assets/pomu-icon.png">
   <link rel="stylesheet" href="/assets/site.css?v=portfolio-1">
-  <link rel="stylesheet" href="/assets/portfolio.css?v=1">
+  <link rel="stylesheet" href="/assets/studio.css">
   <title>pomu · Mac 桌面精灵 | WorkBailey</title>
 </head>
-<body class="pomu-page">
+<body class="studio-page pomu-page">
   <a class="skip-link" href="#pomu">跳到产品</a>
   <header class="site-header">
     <div class="container header-inner">
@@ -27,60 +27,48 @@
       </a>
       <nav aria-label="主导航">
         <a href="/">作品集</a>
-        <a href="#demos">动画演示</a>
+        <a href="#demos">演示视频</a>
         <a href="#install">安装</a>
       </nav>
     </div>
   </header>
 
   <main class="container" id="pomu">
-    <div class="hero pomu-hero">
+    <div class="hero detail-hero pomu-hero">
       <div class="hero-copy">
         <div class="product-id">
           <img src="/assets/pomu-icon.png" width="52" height="52" alt="">
           <div>
-            <p>pomu</p>
+            <p class="detail-product-name">pomu</p>
             <span>macOS 桌面精灵</span>
           </div>
         </div>
         <h1>桌面上，<br>住进一只精灵<span class="hero-period">。</span></h1>
-        <p class="hero-description">pomu 会飞过屏幕，也会躺在叶子上小睡。把文件交给它，或请它到点提醒你。</p>
+        <p class="hero-description">一只会飞、会在叶子上睡觉的桌面小精灵，也能帮你收纳文件和记提醒。</p>
         <div class="hero-actions">
           <a class="download-button" href="https://github.com/aoengs/aoengs.github.io/releases/download/pomu-v0.50-preview/pomu-0.50-arm64-preview.dmg">
             <span class="download-mark" aria-hidden="true"></span>
             下载 Mac 预览版
           </a>
-          <a class="text-link" href="#install">安装说明 <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#demos">观看演示 <span aria-hidden="true">↓</span></a>
         </div>
         <p class="release-meta">v0.50 · Apple 芯片 · macOS 13+ · 尚未经过 Apple 公证</p>
       </div>
-      <figure class="pomu-visual pomu-stage">
-        <img src="/assets/pomu-idle.webp" width="512" height="512" alt="pomu 戴着红帽，穿棕色背带裤，背着四片透明翅膀">
+      <figure class="pomu-stage">
+        <img src="/assets/pomu-idle.webp" width="512" height="512" alt="pomu 戴着红帽，穿棕色背带裤，背着四片透明翅膀" fetchpriority="high">
       </figure>
     </div>
 
     <section class="features" id="demos" aria-labelledby="demos-title">
-      <h2 id="demos-title">看看 pomu 怎么动</h2>
-      <div class="motion-grid">
-        <figure class="motion-tile">
-          <video src="/assets/pomu-flight.mp4" poster="/assets/pomu-flight-poster.webp" preload="none" muted playsinline controls aria-label="pomu 起飞、振翅和降落的动画演示">
-            <a href="/assets/pomu-flight.mp4">打开飞行动画</a>
-          </video>
-          <figcaption>
-            <h3>飞过桌面</h3>
-            <p>可以在当前屏幕四处飞，拖到边缘还会探头偷看。</p>
-          </figcaption>
-        </figure>
-        <figure class="motion-tile">
-          <video src="/assets/pomu-sleep.mp4" poster="/assets/pomu-sleep-poster.webp" preload="none" muted playsinline controls aria-label="pomu 躺上叶床、睡觉和伸懒腰的动画演示">
-            <a href="/assets/pomu-sleep.mp4">打开睡眠动画</a>
-          </video>
-          <figcaption>
-            <h3>在叶子上小睡</h3>
-            <p>困了就躺上叶床。睡着时也可以轻轻拖到别处。</p>
-          </figcaption>
-        </figure>
-      </div>
+      <h2 id="demos-title">pomu 演示视频</h2>
+      <figure class="pomu-demo">
+        <video class="pomu-demo-video" src="/assets/pomu-demo.mp4" poster="/assets/pomu-demo-poster.webp"
+               width="1280" height="720" preload="none" muted playsinline controls
+               aria-label="pomu 的起飞、拖动互动、睡眠和唤醒演示">
+          <a href="/assets/pomu-demo.mp4">打开 MP4 演示视频</a>
+        </video>
+        <figcaption>起飞与降落、拖动互动、睡眠与唤醒。</figcaption>
+      </figure>
     </section>
 
     <section class="features" aria-labelledby="features-title">
