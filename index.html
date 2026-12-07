@@ -12,8 +12,8 @@
   <meta property="og:image" content="https://aoengs.github.io/assets/todaycn.webp">
   <link rel="canonical" href="https://aoengs.github.io/">
   <link rel="icon" type="image/png" href="/assets/todaycn-icon.png">
-  <link rel="stylesheet" href="/assets/dinggao.css?v=dg-1">
-  <script type="module" src="/assets/dinggao-motion.js?v=dg-1"></script>
+  <link rel="stylesheet" href="/assets/dinggao.css?v=dg-2">
+  <script type="module" src="/assets/dinggao-motion.js?v=dg-2"></script>
   <title>WorkBailey · Mac 应用作品集</title>
 </head>
 <body>
@@ -25,12 +25,8 @@
         <span class="dg-brand-mark" aria-hidden="true"></span>
         <span>WorkBailey</span>
       </a>
-      <span class="dg-header-meta" aria-label="两款 macOS 独立应用">
-        <span class="dg-pulse-dot" aria-hidden="true"></span>
-        <span>02 APPS · MACOS</span>
-      </span>
       <nav class="dg-nav" aria-label="主导航">
-        <a href="#products" aria-current="page">作品 <span class="dg-nav-count">02</span></a>
+        <a href="#products" aria-current="page">作品</a>
         <a href="/pomu/">pomu</a>
         <a href="/todaycn/">今日待办</a>
         <a href="https://github.com/aoengs" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -39,105 +35,20 @@
   </header>
 
   <main class="container">
-    <section class="dg-hero" aria-labelledby="portfolio-title">
-      <div class="dg-hero-top">
-        <div>
-          <p class="dg-kicker">
-            <span class="dg-kicker-accent">WORKBAILEY</span>
-            <span aria-hidden="true">/</span>
-            <span>MACOS CRAFT PORTFOLIO</span>
-          </p>
-          <h1 id="portfolio-title">给 Mac 做的小应用<span class="dg-period">。</span></h1>
-        </div>
-        <div class="dg-hero-aside">
-          <p class="dg-hero-desc">从屏幕边的一张待办纸笺，到住在桌面上的一只小精灵。克制、轻巧，为每天停留在桌面上的细碎时刻而做。</p>
-          <div class="dg-hero-specs" aria-label="作品概览规格">
-            <div class="dg-spec-item">
-              <span class="dg-spec-label">Platform</span>
-              <span class="dg-spec-value">macOS 13+</span>
-            </div>
-            <div class="dg-spec-item">
-              <span class="dg-spec-label">Releases</span>
-              <span class="dg-spec-value">02 APPS</span>
-            </div>
-            <div class="dg-spec-item">
-              <span class="dg-spec-label">Delivery</span>
-              <span class="dg-spec-value">DIRECT DMG</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- WebGL2 Liquid Glass Floating Dock on Pure White Stage -->
-      <div class="glass-dock-deck" data-liquid-dock aria-label="光学液态玻璃快捷导航栏">
-        <div class="dock-deck-bar">
-          <span class="dock-deck-title">
-            <span class="dg-pulse-dot" aria-hidden="true"></span>
-            <span>OPTICAL DOCK · WEBGL2 REFRACTION</span>
-          </span>
-          <span class="dock-deck-telemetry">
-            <span>LENS <span class="dock-telemetry-val" data-dock-x>320.0 px</span></span>
-            <span>IOR <span class="dock-telemetry-accent">1.48</span></span>
-          </span>
-        </div>
-
-        <div class="liquid-dock-shell">
-          <div class="liquid-dock-canvas-wrap">
-            <canvas class="liquid-dock-canvas" aria-hidden="true"></canvas>
-            <nav class="liquid-dock-links" aria-label="悬浮 Dock 快捷导航">
-              <a href="#products" data-icon="home" data-label="作品集" aria-current="page">作品集</a>
-              <a href="/pomu/" data-icon="pomu" data-label="pomu">pomu</a>
-              <a href="/todaycn/" data-icon="today" data-label="今日待办">今日待办</a>
-              <a href="#todaycn" data-icon="demo" data-label="实机演示">实机演示</a>
-              <a href="https://github.com/aoengs" target="_blank" rel="noopener" data-icon="github" data-label="GitHub">GitHub</a>
-            </nav>
-          </div>
-        </div>
-
-        <div class="dock-deck-hint">
-          <span>在玻璃上滑动以感受实体折射与阻尼跟随，点击图标直达产品页</span>
-          <span class="dock-active-label">FOCUS / <strong data-dock-active>作品集</strong></span>
-        </div>
-      </div>
+    <section class="dg-home-intro" aria-labelledby="portfolio-title">
+      <h1 id="portfolio-title">给 Mac 做的小应用<span class="dg-period">。</span></h1>
+      <p class="dg-home-sub">从屏幕边的一张待办纸笺，到住在桌面上的一只小精灵。</p>
     </section>
 
-    <!-- Magnetic Vernier Precision Scale -->
-    <section class="vernier-strip" data-vernier-portfolio aria-label="作品精密刻度索引">
-      <div class="vernier-header">
-        <span class="vernier-meta">VERNIER INDEX · DRAG OR SELECT</span>
-        <div class="vernier-readout-group">
-          <span class="vernier-readout" data-vernier-readout>01.00</span>
-          <span class="vernier-readout-unit" data-vernier-unit>POMU · v0.50</span>
-        </div>
-      </div>
-      <div class="vernier-canvas-wrap" role="group" aria-label="拖动磁力游标切换作品焦点">
-        <canvas class="vernier-canvas" aria-hidden="true"></canvas>
-      </div>
-      <div class="vernier-stops">
-        <button type="button" class="vernier-stop-btn is-active" data-vernier-stop="0" data-scroll-target="pomu">
-          <span class="mono">01</span>
-          <span>pomu · 桌面精灵</span>
-        </button>
-        <button type="button" class="vernier-stop-btn" data-vernier-stop="1" data-scroll-target="todaycn">
-          <span class="mono">02</span>
-          <span>今日待办 · 边缘纸笺</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Product Exhibition Grid -->
     <section class="dg-products" id="products" aria-label="Mac 应用列表">
       <article class="dg-card" id="pomu" aria-labelledby="pomu-title">
         <div class="dg-card-copy">
           <div>
-            <div class="dg-card-head">
-              <div class="dg-app-id">
-                <img class="dg-app-icon" src="/assets/pomu-icon.png" width="44" height="44" alt="">
-                <span class="dg-app-category">桌面精灵</span>
-              </div>
-              <span class="dg-app-index">01</span>
+            <div class="dg-app-id">
+              <img class="dg-app-icon" src="/assets/pomu-icon.png" width="40" height="40" alt="">
+              <span class="dg-app-category">桌面精灵</span>
             </div>
-            <div class="dg-card-body" style="margin-top: 26px;">
+            <div class="dg-card-body">
               <h2 class="is-latin" id="pomu-title"><a href="/pomu/">pomu</a></h2>
               <p class="dg-card-desc">一只会飞、会在叶子上睡觉的桌面小精灵，也能帮你收纳文件和记提醒。</p>
             </div>
@@ -149,26 +60,20 @@
               <a class="dg-link" href="/pomu/#install">下载与安装 <span class="dg-btn-arrow" aria-hidden="true">→</span></a>
             </div>
             <p class="dg-version-line">
-              <span>MACOS 13+</span>
+              <span>macOS 13+</span>
               <span aria-hidden="true">·</span>
-              <span>APPLE SILICON</span>
+              <span>Apple 芯片</span>
               <span aria-hidden="true">·</span>
-              <span>v0.50 PREVIEW</span>
+              <span>v0.50 预览版</span>
             </p>
           </div>
         </div>
 
         <a class="dg-theater" data-damped-stage href="/pomu/" aria-label="查看 pomu 实机演示">
           <div class="dg-theater-frame is-16-9">
-            <div style="position: relative;">
-              <video src="/assets/pomu-screen-demo.mp4" poster="/assets/pomu-screen-demo-poster.webp"
-                     width="1280" height="720" data-viewport-play loop muted playsinline preload="none" tabindex="-1"></video>
-              <span class="pomu-preview-dock" aria-hidden="true"></span>
-            </div>
-            <div class="dg-theater-meta-bar" aria-hidden="true">
-              <span class="dg-hud-pill"><span class="dg-hud-dot"></span>LIVE CAPTURE · 16:9</span>
-              <span class="dg-hud-cta">POMU v0.50 ↗</span>
-            </div>
+            <video src="/assets/pomu-screen-demo.mp4" poster="/assets/pomu-screen-demo-poster.webp"
+                   width="1280" height="720" data-viewport-play loop muted playsinline preload="none" tabindex="-1"></video>
+            <span class="pomu-preview-dock" aria-hidden="true"></span>
           </div>
         </a>
       </article>
@@ -178,23 +83,16 @@
           <div class="dg-theater-frame is-mac">
             <video src="/assets/todaycn-demo.mp4?v=dock-flight" poster="/assets/todaycn-demo-poster.webp?v=dock-flight"
                    width="1512" height="982" data-viewport-play loop muted playsinline preload="none" tabindex="-1"></video>
-            <div class="dg-theater-meta-bar" aria-hidden="true">
-              <span class="dg-hud-pill"><span class="dg-hud-dot"></span>LIVE CAPTURE · MACOS</span>
-              <span class="dg-hud-cta">TODAYCN v1.1 ↗</span>
-            </div>
           </div>
         </a>
 
         <div class="dg-card-copy">
           <div>
-            <div class="dg-card-head">
-              <div class="dg-app-id">
-                <img class="dg-app-icon" src="/assets/todaycn-icon.png" width="44" height="44" alt="">
-                <span class="dg-app-category">待办与提醒</span>
-              </div>
-              <span class="dg-app-index">02</span>
+            <div class="dg-app-id">
+              <img class="dg-app-icon" src="/assets/todaycn-icon.png" width="40" height="40" alt="">
+              <span class="dg-app-category">待办与提醒</span>
             </div>
-            <div class="dg-card-body" style="margin-top: 26px;">
+            <div class="dg-card-body">
               <h2 id="todaycn-title"><a href="/todaycn/">今日待办</a></h2>
               <p class="dg-card-desc">在屏幕边缘放一张中文待办纸笺，用纸团或纸飞机提醒自己。</p>
             </div>
@@ -206,11 +104,11 @@
               <a class="dg-link" href="/todaycn/#install">下载与安装 <span class="dg-btn-arrow" aria-hidden="true">→</span></a>
             </div>
             <p class="dg-version-line">
-              <span>MACOS 14+</span>
+              <span>macOS 14+</span>
               <span aria-hidden="true">·</span>
-              <span>UNIVERSAL</span>
+              <span>通用版</span>
               <span aria-hidden="true">·</span>
-              <span>v1.1 PREVIEW</span>
+              <span>v1.1 预览版</span>
             </p>
           </div>
         </div>
@@ -231,5 +129,16 @@
       </div>
     </div>
   </footer>
+
+  <!-- Compact Floating WebGL2 Liquid Glass Dock -->
+  <div class="dg-floating-dock" data-floating-dock>
+    <canvas aria-hidden="true"></canvas>
+    <nav class="dg-floating-dock-links" aria-label="悬浮快捷导航">
+      <a href="/" data-icon="home" data-label="作品" aria-current="page">作品</a>
+      <a href="/pomu/" data-icon="pomu" data-label="pomu">pomu</a>
+      <a href="/todaycn/" data-icon="today" data-label="今日待办">今日待办</a>
+      <a href="https://github.com/aoengs" target="_blank" rel="noopener" data-icon="github" data-label="GitHub">GitHub</a>
+    </nav>
+  </div>
 </body>
 </html>
