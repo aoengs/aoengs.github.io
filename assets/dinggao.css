@@ -1,0 +1,1568 @@
+/* ==========================================================================
+   WorkBailey · Dinggao (定稿) Precision Design System
+   Stage: Pure White (#FFFFFF / #F8F9FB) + Deep Black Theater (#050608)
+   Single Accent: Ice Blue (#5AA9FF) -> Cobalt (#1652F0)
+   Rules: Zero AI neon/purple gradients, zero cheap backdrop-filter haze,
+          dual-layer physical shadows, tabular-nums mono readouts,
+          damped spring motion, and scrim-backed overlays.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Stage & Surface */
+  --bg-stage: #ffffff;
+  --bg-surface: #f8f9fb;
+  --bg-surface-hover: #f2f4f8;
+  --bg-dark: #050608;
+  --bg-dark-elevated: #0c0f15;
+
+  /* Ink */
+  --ink: #0b0d12;
+  --ink-secondary: #525866;
+  --ink-tertiary: #8a92a3;
+  --ink-on-dark: #f4f7fb;
+  --ink-on-dark-muted: #98a2b6;
+
+  /* Single Accent Family: Ice Blue -> Cobalt */
+  --accent-ice: #60a5fa;
+  --accent-cobalt: #1652f0;
+  --accent-cobalt-deep: #113ec2;
+  --accent-tint: rgba(22, 82, 240, 0.08);
+  --accent-tint-strong: rgba(22, 82, 240, 0.14);
+
+  /* Hairlines */
+  --hairline: rgba(11, 13, 18, 0.08);
+  --hairline-strong: rgba(11, 13, 18, 0.15);
+  --hairline-dark: rgba(255, 255, 255, 0.11);
+  --hairline-dark-strong: rgba(255, 255, 255, 0.20);
+
+  /* Dual-layer Physical Shadows (Ambient + Cool Transmissive) */
+  --shadow-subtle:
+    0 1px 2px rgba(11, 13, 18, 0.04),
+    0 8px 20px -10px rgba(11, 13, 18, 0.08),
+    0 4px 14px -8px rgba(22, 82, 240, 0.06);
+  --shadow-card:
+    0 1px 2px rgba(11, 13, 18, 0.04),
+    0 20px 48px -20px rgba(11, 13, 18, 0.09),
+    0 10px 28px -14px rgba(22, 82, 240, 0.07);
+  --shadow-theater:
+    0 2px 6px rgba(5, 6, 8, 0.16),
+    0 28px 64px -22px rgba(5, 6, 8, 0.36),
+    0 14px 36px -14px rgba(22, 82, 240, 0.12);
+  --shadow-dock:
+    0 2px 6px rgba(11, 13, 18, 0.05),
+    0 18px 40px -14px rgba(11, 13, 18, 0.12),
+    0 8px 22px -10px rgba(22, 82, 240, 0.10);
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Geometry & Motion */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+  --ease-spring: cubic-bezier(0.22, 1.14, 0.36, 1);
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-stage);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg-stage);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" 1, "cv02" 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-cobalt);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+img,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3, p, figure, ol, ul {
+  margin: 0;
+}
+
+[id] {
+  scroll-margin-top: 84px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.container {
+  width: min(1200px, calc(100% - clamp(32px, 6vw, 96px)));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 12px;
+  left: 12px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--bg-stage);
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateY(-180%);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Header — Pure White Stage, 1px Hairline, Zero Fake Blur
+   ========================================================================== */
+
+.dg-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.dg-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 20px;
+}
+
+.dg-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.dg-brand-mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 7px;
+  background: var(--bg-surface);
+  transition: border-color 0.25s var(--ease-out), transform 0.3s var(--ease-spring);
+}
+
+.dg-brand-mark::before {
+  content: "";
+  width: 12px;
+  height: 10px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 1px / 12px 1.25px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0 5px / 8px 1.25px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0 9px / 5px 1.25px no-repeat;
+}
+
+.dg-brand-mark::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-cobalt);
+}
+
+.dg-brand:hover .dg-brand-mark {
+  border-color: var(--accent-cobalt);
+  transform: scale(1.04);
+}
+
+.dg-header-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.dg-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cobalt);
+  box-shadow: 0 0 0 3px var(--accent-tint);
+}
+
+.dg-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dg-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+}
+
+.dg-nav a:hover {
+  color: var(--ink);
+  background: var(--bg-surface);
+}
+
+.dg-nav a[aria-current="page"] {
+  color: var(--ink);
+  background: var(--bg-surface);
+  font-weight: 600;
+}
+
+.dg-nav-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-tertiary);
+}
+
+/* ==========================================================================
+   Homepage Hero — Pure White Optical Stage + WebGL2 Liquid Glass Dock
+   ========================================================================== */
+
+.dg-hero {
+  position: relative;
+  padding-block: clamp(56px, 7.5vw, 108px) clamp(36px, 4.5vw, 56px);
+}
+
+.dg-hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.dg-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dg-kicker-accent {
+  color: var(--accent-cobalt);
+  font-weight: 600;
+}
+
+.dg-hero h1 {
+  font-size: clamp(42px, 5.8vw, 78px);
+  font-weight: 760;
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.dg-period {
+  color: var(--accent-cobalt);
+}
+
+.dg-hero-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 6px;
+}
+
+.dg-hero-desc {
+  color: var(--ink-secondary);
+  font-size: clamp(15px, 1.25vw, 17.5px);
+  line-height: 1.8;
+}
+
+.dg-hero-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+}
+
+.dg-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dg-spec-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-tertiary);
+}
+
+.dg-spec-value {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   WebGL2 Liquid Glass Floating Dock Stage (Pure White Stage for Refraction)
+   ========================================================================== */
+
+.glass-dock-deck {
+  position: relative;
+  margin-top: clamp(36px, 4.6vw, 58px);
+  padding: clamp(22px, 3vw, 34px) clamp(18px, 3vw, 34px) clamp(20px, 2.6vw, 28px);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--bg-stage);
+  box-shadow: var(--shadow-subtle);
+  overflow: hidden;
+}
+
+/* Subtle engineering hairline ticks at top/bottom corners for calibration rhythm */
+.glass-dock-deck::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(22, 82, 240, 0.03), transparent 58%);
+  pointer-events: none;
+}
+
+.dock-deck-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-tertiary);
+}
+
+.dock-deck-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.dock-deck-telemetry {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dock-telemetry-val {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.dock-telemetry-accent {
+  color: var(--accent-cobalt);
+  font-weight: 600;
+}
+
+.liquid-dock-shell {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 108px;
+  padding-block: 6px;
+}
+
+.liquid-dock-canvas-wrap {
+  position: relative;
+  width: min(640px, 100%);
+  height: 92px;
+  border-radius: 26px;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.liquid-dock-canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+}
+
+/* Accessible invisible link hit-targets aligned directly over dock items */
+.liquid-dock-links {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--dock-count, 5), 1fr);
+  padding: 0 28px;
+  pointer-events: none;
+}
+
+.liquid-dock-links a {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+  pointer-events: auto;
+  border-radius: 18px;
+  color: transparent;
+  font-size: 11px;
+  outline-offset: -3px;
+}
+
+.liquid-dock-links a:focus-visible {
+  outline: 2px solid var(--accent-cobalt);
+}
+
+.dock-deck-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12px;
+  color: var(--ink-tertiary);
+}
+
+.dock-active-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+
+.dock-active-label strong {
+  color: var(--accent-cobalt);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Magnetic Vernier Precision Scale (Flat Vector Caliper)
+   ========================================================================== */
+
+.vernier-strip {
+  margin-block: clamp(18px, 2.8vw, 32px) clamp(26px, 3.6vw, 44px);
+  padding: 18px clamp(16px, 2.5vw, 28px);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.vernier-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.vernier-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-tertiary);
+}
+
+.vernier-readout-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.vernier-readout {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.vernier-readout-unit {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-cobalt);
+  font-weight: 600;
+}
+
+.vernier-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 54px;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.vernier-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.vernier-stops {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.vernier-stop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s var(--ease-out), background 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+
+.vernier-stop-btn:hover {
+  color: var(--ink);
+  background: var(--bg-stage);
+}
+
+.vernier-stop-btn.is-active {
+  color: var(--ink);
+  background: var(--bg-stage);
+  border-color: var(--hairline-strong);
+  box-shadow: 0 1px 2px rgba(11, 13, 18, 0.04);
+}
+
+.vernier-stop-btn .mono {
+  font-size: 11px;
+  color: var(--accent-cobalt);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Homepage Product Exhibition Cards (White Frame + Deep Black Theater Stage)
+   ========================================================================== */
+
+.dg-products {
+  display: grid;
+  gap: clamp(24px, 3vw, 34px);
+  margin-bottom: clamp(64px, 8vw, 112px);
+}
+
+.dg-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.28fr);
+  align-items: stretch;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), transform 0.4s var(--ease-spring);
+}
+
+.dg-card.is-reverse {
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.88fr);
+}
+
+.dg-card.is-highlighted {
+  border-color: rgba(22, 82, 240, 0.28);
+  box-shadow:
+    0 1px 2px rgba(11, 13, 18, 0.04),
+    0 24px 56px -22px rgba(11, 13, 18, 0.11),
+    0 12px 32px -12px rgba(22, 82, 240, 0.14);
+}
+
+.dg-card-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(28px, 4vw, 52px);
+  background: var(--bg-stage);
+}
+
+.dg-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.dg-app-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dg-app-icon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  object-fit: contain;
+  box-shadow: 0 2px 6px rgba(11, 13, 18, 0.06);
+}
+
+.dg-app-category {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.dg-app-index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-cobalt);
+  padding: 4px 9px;
+  border: 1px solid var(--accent-tint-strong);
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+}
+
+.dg-card-body h2 {
+  font-size: clamp(34px, 4.2vw, 56px);
+  font-weight: 760;
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+  color: var(--ink);
+}
+
+.dg-card-body h2.is-latin {
+  font-size: clamp(46px, 5.4vw, 72px);
+  letter-spacing: -0.05em;
+  line-height: 0.96;
+}
+
+.dg-card-body h2 a {
+  transition: color 0.2s var(--ease-out);
+}
+
+.dg-card-body h2 a:hover {
+  color: var(--accent-cobalt);
+}
+
+.dg-card-desc {
+  max-width: 26em;
+  margin-top: 16px;
+  color: var(--ink-secondary);
+  font-size: 15.5px;
+  line-height: 1.82;
+}
+
+.dg-card-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hairline);
+}
+
+.dg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+/* Primary & Secondary Precision Buttons */
+.dg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition:
+    background 0.22s var(--ease-out),
+    border-color 0.22s var(--ease-out),
+    transform 0.28s var(--ease-spring),
+    box-shadow 0.22s var(--ease-out);
+}
+
+.dg-btn:hover {
+  background: var(--accent-cobalt);
+  border-color: var(--accent-cobalt);
+  box-shadow: 0 8px 20px -10px rgba(22, 82, 240, 0.55);
+  transform: translateY(-1px);
+}
+
+.dg-btn:active {
+  transform: scale(0.975);
+}
+
+.dg-btn-arrow {
+  display: inline-block;
+  transition: transform 0.28s var(--ease-spring);
+}
+
+.dg-btn:hover .dg-btn-arrow,
+.dg-link:hover .dg-btn-arrow {
+  transform: translateX(3px);
+}
+
+.dg-btn-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
+.dg-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding-inline: 4px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s var(--ease-out);
+}
+
+.dg-link:hover {
+  color: var(--accent-cobalt);
+}
+
+.dg-version-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-tertiary);
+}
+
+/* Deep Black Optical Theater Stage (#050608) */
+.dg-theater {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(18px, 2.6vw, 30px);
+  background: var(--bg-dark);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.dg-theater::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      620px circle at calc(50% + var(--tilt-x, 0) * 180px) calc(50% + var(--tilt-y, 0) * 120px),
+      rgba(96, 165, 250, 0.12),
+      transparent 58%
+    );
+  opacity: calc(0.35 + var(--tilt-active, 0) * 0.65);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dg-theater-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--hairline-dark);
+  background: #0a0c10;
+  box-shadow: var(--shadow-theater);
+  overflow: hidden;
+  transform:
+    perspective(1200px)
+    rotateX(calc(var(--tilt-y, 0) * -2.2deg))
+    rotateY(calc(var(--tilt-x, 0) * 2.6deg))
+    translate3d(calc(var(--tilt-x, 0) * 4px), calc(var(--tilt-y, 0) * 3px), 0);
+  will-change: transform;
+}
+
+.dg-theater-frame video,
+.dg-theater-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dg-theater-frame.is-16-9 video {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.dg-theater-frame.is-mac video {
+  aspect-ratio: 1512 / 982;
+  object-fit: contain;
+}
+
+.dg-theater-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--hairline-dark);
+  background: #080a0e;
+  color: var(--ink-on-dark-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dg-theater-meta-bar .dg-hud-pill {
+  color: var(--ink-on-dark);
+  text-shadow: none;
+}
+
+.dg-theater-meta-bar .dg-hud-cta {
+  color: var(--accent-ice);
+  text-shadow: none;
+}
+
+/* Rule 5: Scrim-backed HUD overlay over moving video — guaranteed legibility */
+.dg-theater-hud {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 28px 16px 12px;
+  background: linear-gradient(to top, rgba(5, 6, 8, 0.82) 0%, rgba(5, 6, 8, 0.36) 58%, transparent 100%);
+  color: var(--ink-on-dark);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.dg-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-shadow: 0 1px 6px rgba(5, 6, 8, 0.85);
+}
+
+.dg-hud-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-ice);
+}
+
+.dg-hud-cta {
+  color: rgba(244, 247, 251, 0.82);
+  text-shadow: 0 1px 6px rgba(5, 6, 8, 0.85);
+}
+
+/* Pomu mini dock indicator preserved cleanly over video */
+.pomu-preview-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  z-index: 3;
+  display: grid;
+  width: 28%;
+  aspect-ratio: 9 / 1;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(12, 15, 21, 0.56);
+  box-shadow: 0 4px 14px rgba(5, 6, 8, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.pomu-preview-dock::before {
+  content: "";
+  margin: 1px 4%;
+  background: url("/assets/pomu-preview-dock-icons.webp") center / contain no-repeat;
+}
+
+/* ==========================================================================
+   Product Detail Pages (/pomu/ and /todaycn/)
+   ========================================================================== */
+
+.dg-detail-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  align-items: center;
+  gap: clamp(28px, 4.4vw, 64px);
+  padding-block: clamp(44px, 6vw, 84px) clamp(44px, 5.5vw, 72px);
+}
+
+.dg-detail-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.dg-detail-id img {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-subtle);
+  object-fit: contain;
+}
+
+.dg-detail-name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.dg-detail-sub {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-tertiary);
+}
+
+.dg-detail-hero h1 {
+  font-size: clamp(40px, 5.2vw, 70px);
+  font-weight: 760;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.dg-detail-desc {
+  max-width: 26em;
+  margin-top: 20px;
+  color: var(--ink-secondary);
+  font-size: clamp(15.5px, 1.3vw, 18px);
+  line-height: 1.85;
+}
+
+.dg-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 28px;
+}
+
+.dg-release-meta {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-tertiary);
+}
+
+/* Pomu Specimen Stage on Detail Hero */
+.dg-specimen-stage {
+  position: relative;
+  aspect-ratio: 1.16;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-dark);
+  box-shadow: var(--shadow-theater);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.dg-specimen-bg {
+  position: absolute;
+  inset: -6%;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 30% 10% at 50% 84%, rgba(5, 6, 8, 0.72), transparent 80%),
+    url("/assets/pomu-woodland.webp") center 60% / cover no-repeat;
+  transform: translate3d(calc(var(--tilt-x, 0) * -10px), calc(var(--tilt-y, 0) * -7px), 0) scale(1.04);
+  will-change: transform;
+}
+
+.dg-specimen-glint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    460px circle at calc(50% + var(--tilt-x, 0) * 140px) calc(45% + var(--tilt-y, 0) * 100px),
+    rgba(96, 165, 250, 0.14),
+    transparent 55%
+  );
+  opacity: calc(0.25 + var(--tilt-active, 0) * 0.75);
+  pointer-events: none;
+}
+
+.dg-specimen-figure {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: auto;
+  height: 90%;
+  margin: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 30px rgba(5, 6, 8, 0.55));
+  transform:
+    translate3d(calc(var(--tilt-x, 0) * 12px), calc(var(--tilt-y, 0) * 8px), 0)
+    rotate(calc(var(--tilt-x, 0) * 1.4deg));
+  will-change: transform;
+}
+
+/* Precision Video Player with Magnetic Vernier Timeline */
+.dg-player {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dg-player-viewport {
+  position: relative;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-dark);
+  padding: clamp(10px, 1.4vw, 18px);
+  box-shadow: var(--shadow-theater);
+  overflow: hidden;
+}
+
+.dg-player-video {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--hairline-dark);
+  background: #0a0c10;
+  display: block;
+}
+
+.dg-player-video.is-16-9 {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.dg-player-video.is-mac {
+  aspect-ratio: 1512 / 982;
+  object-fit: contain;
+}
+
+.dg-player-video:fullscreen {
+  border-radius: 0;
+  border: 0;
+  background: var(--bg-dark);
+}
+
+.dg-player-deck {
+  padding: 14px 18px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.dg-player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.dg-player-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dg-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg-stage);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), transform 0.24s var(--ease-spring);
+}
+
+.dg-icon-btn:hover {
+  border-color: var(--accent-cobalt);
+  color: var(--accent-cobalt);
+}
+
+.dg-icon-btn:active {
+  transform: scale(0.97);
+}
+
+.dg-icon-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.dg-time-readout {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.dg-time-total {
+  color: var(--ink-tertiary);
+  font-weight: 500;
+}
+
+.dg-player-caption {
+  margin-top: 10px;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+}
+
+.dg-demo-status {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.dg-demo-status a {
+  color: var(--accent-cobalt);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   Sections — Hierarchy by Rhythm, Not Extra Boxes
+   ========================================================================== */
+
+.dg-section {
+  padding-block: clamp(44px, 5.5vw, 72px);
+  border-top: 1px solid var(--hairline);
+}
+
+.dg-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(24px, 3.2vw, 38px);
+}
+
+.dg-section-index {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent-cobalt);
+}
+
+.dg-section h2 {
+  font-size: clamp(26px, 3.4vw, 40px);
+  font-weight: 740;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+/* 3-Column Swiss Hairline Feature Grid */
+.dg-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.dg-feature-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(24px, 3vw, 34px) clamp(20px, 2.6vw, 30px);
+}
+
+.dg-feature-item:first-child {
+  padding-left: 0;
+}
+
+.dg-feature-item:last-child {
+  padding-right: 0;
+}
+
+.dg-feature-item + .dg-feature-item {
+  border-left: 1px solid var(--hairline);
+}
+
+.dg-feature-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-tertiary);
+}
+
+.dg-feature-num::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cobalt);
+}
+
+.dg-feature-item h3 {
+  font-size: 18px;
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.dg-feature-item p {
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+
+.dg-feature-item kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--hairline-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Install Architectural Spec Block */
+.dg-install {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  margin-bottom: clamp(56px, 7vw, 96px);
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.dg-install-intro h2 {
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 740;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.dg-install-intro > p {
+  margin-block: 10px 24px;
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+}
+
+.dg-checksum-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.dg-checksum-link:hover {
+  color: var(--accent-cobalt);
+}
+
+.dg-install-steps {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dg-install-steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+.dg-install-steps li::before {
+  content: "0" counter(step);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-cobalt);
+}
+
+.dg-install-note {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.dg-install-note a {
+  color: var(--accent-cobalt);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Compact Floating Liquid Glass Dock for Detail Pages */
+.dg-detail-dock-section {
+  padding-block: 0 clamp(44px, 5vw, 68px);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.dg-footer {
+  border-top: 1px solid var(--hairline);
+  background: var(--bg-stage);
+}
+
+.dg-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 82px;
+  gap: 16px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.dg-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dg-footer-links a:hover {
+  color: var(--accent-cobalt);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .dg-hero-top,
+  .dg-card,
+  .dg-card.is-reverse,
+  .dg-detail-hero,
+  .dg-install {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dg-card.is-reverse .dg-theater {
+    order: -1;
+  }
+
+  .dg-card .dg-theater {
+    order: -1;
+  }
+
+  .dg-feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dg-feature-item,
+  .dg-feature-item:first-child,
+  .dg-feature-item:last-child {
+    padding-inline: 0;
+  }
+
+  .dg-feature-item + .dg-feature-item {
+    border-left: 0;
+    border-top: 1px solid var(--hairline);
+  }
+}
+
+@media (max-width: 640px) {
+  .dg-header-meta,
+  .dock-deck-telemetry,
+  .dg-nav-count {
+    display: none;
+  }
+
+  .dg-header-inner {
+    min-height: 58px;
+    gap: 10px;
+  }
+
+  .dg-brand {
+    font-size: 15px;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .dg-nav {
+    gap: 2px;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .dg-nav a {
+    padding: 5px 8px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .dg-nav a[href^="https://github.com"] {
+    display: none;
+  }
+
+  .vernier-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .vernier-stops {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .liquid-dock-links {
+    padding: 0 12px;
+  }
+
+  .dock-deck-hint {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dg-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .dg-theater-frame,
+  .dg-specimen-bg,
+  .dg-specimen-figure {
+    transform: none !important;
+  }
+}
