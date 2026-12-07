@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="WorkBailey 的 Mac 应用。下载今日待办，在屏幕边缘记下今日与明日的事，设置纸团和纸飞机提醒。">
-  <meta name="theme-color" content="#151814">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:title" content="WorkBailey · 今日待办">
   <meta property="og:description" content="把今天放在手边。一张贴在 Mac 屏幕边缘的中文待办纸笺。">
@@ -13,131 +13,169 @@
   <meta property="og:image:alt" content="今日待办的茶纸手账与小橘猫">
   <link rel="canonical" href="https://aoengs.github.io/todaycn/">
   <link rel="icon" type="image/png" href="/assets/todaycn-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=dock-flight">
-  <link rel="stylesheet" href="/assets/studio.css">
-  <script src="/assets/todaycn-demo.js?v=dock-flight" defer></script>
-  <title>WorkBailey · 今日待办</title>
+  <link rel="stylesheet" href="/assets/dinggao.css?v=dg-1">
+  <script type="module" src="/assets/dinggao-motion.js?v=dg-1"></script>
+  <title>今日待办 · Mac 边缘纸笺 | WorkBailey</title>
 </head>
-<body class="studio-page today-page">
-  <a class="skip-link" href="#products">跳到产品</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="wordmark" href="/" aria-label="WorkBailey 首页">
-        <span class="brand-mark" aria-hidden="true"></span>
-        WorkBailey
+<body>
+  <a class="skip-link" href="#todaycn">跳到产品</a>
+
+  <header class="dg-header">
+    <div class="container dg-header-inner">
+      <a class="dg-brand" href="/" aria-label="WorkBailey 首页">
+        <span class="dg-brand-mark" aria-hidden="true"></span>
+        <span>WorkBailey</span>
       </a>
-      <nav aria-label="主导航">
+      <span class="dg-header-meta">
+        <span class="dg-pulse-dot" aria-hidden="true"></span>
+        <span>02 / 今日待办 · v1.1</span>
+      </span>
+      <nav class="dg-nav" aria-label="主导航">
         <a href="/">作品集</a>
+        <a href="/pomu/">pomu</a>
         <a href="#install">安装</a>
-        <a href="https://github.com/aoengs">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/aoengs" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
 
-  <main id="products" class="container">
-    <article id="todaycn" aria-labelledby="todaycn-title">
-      <div class="hero detail-hero">
-        <div class="hero-copy">
-          <div class="product-id">
-            <img src="/assets/todaycn-icon.png" width="46" height="46" alt="">
-            <div>
-              <p class="detail-product-name">今日待办</p>
-              <span>macOS 应用</span>
-            </div>
+  <main class="container" id="todaycn">
+    <section class="dg-detail-hero" aria-labelledby="todaycn-title">
+      <div>
+        <div class="dg-detail-id">
+          <img src="/assets/todaycn-icon.png" width="52" height="52" alt="">
+          <div>
+            <p class="dg-detail-name">今日待办</p>
+            <span class="dg-detail-sub">MACOS EDGE PAPER NOTE · 02</span>
           </div>
-
-          <h1 id="todaycn-title">把今天<br>放在手边<span class="hero-period">。</span></h1>
-          <p class="hero-description">在 Mac 屏幕边缘留一张待办纸笺。拉出来记下今天要做的事，也可以先为明天写上一笔。</p>
-
-          <div class="hero-actions">
-            <a class="download-button" href="/downloads/TodayCN-1.1-universal-installer.dmg" download>
-              <span class="download-mark" aria-hidden="true"></span>
-              下载 Mac 版
-            </a>
-            <a class="text-link" href="#install">安装说明 <span aria-hidden="true">↓</span></a>
-          </div>
-          <p class="release-meta">macOS 14 或更新版本<span aria-hidden="true"> · </span>Apple 芯片与 Intel<span aria-hidden="true"> · </span>v1.1 预览版</p>
         </div>
-
-        <figure class="showcase" aria-label="今日待办实机演示">
-          <div class="laptop">
-            <div class="laptop-lid">
-              <video
-                class="demo-video" src="/assets/todaycn-demo.mp4?v=dock-flight" poster="/assets/todaycn-demo-poster.webp?v=dock-flight"
-                aria-label="今日待办在 Mac 上的操作演示" preload="metadata" muted playsinline controls
-              >
-                <a href="/assets/todaycn-demo.mp4?v=dock-flight">打开演示视频</a>
-              </video>
-              <span class="laptop-notch" aria-hidden="true"></span>
-            </div>
-            <div class="laptop-base" aria-hidden="true"></div>
-          </div>
-          <div class="demo-controls" hidden>
-            <button type="button" class="demo-toggle" data-state="play">
-              <span class="demo-state-icon" aria-hidden="true"></span>
-              <span class="demo-toggle-label">播放演示</span>
-            </button>
-            <input class="demo-seek" type="range" min="0" max="0" step="any" value="0" aria-label="演示播放进度" disabled>
-            <span class="demo-time" aria-hidden="true">0:00</span>
-            <a class="demo-enlarge" href="/assets/todaycn-demo.mp4?v=dock-flight" target="_blank" rel="noopener">
-              <span class="demo-expand-icon" aria-hidden="true"></span>
-              全屏
-            </a>
-          </div>
-          <p class="demo-status" role="status" hidden>演示暂时无法播放，<a href="/assets/todaycn-demo.mp4?v=dock-flight">打开视频</a>。</p>
-        </figure>
+        <h1 id="todaycn-title">把今天<br>放在手边<span class="dg-period">。</span></h1>
+        <p class="dg-detail-desc">在 Mac 屏幕边缘留一张待办纸笺。拉出来记下今天要做的事，也可以先为明天写上一笔。</p>
+        <div class="dg-detail-actions">
+          <a class="dg-btn" href="/downloads/TodayCN-1.1-universal-installer.dmg" download>
+            <span>下载 Mac 版</span>
+            <span class="dg-btn-meta">DMG · 5.4 MB</span>
+          </a>
+          <a class="dg-link" href="#install">安装说明 <span class="dg-btn-arrow" aria-hidden="true">↓</span></a>
+        </div>
+        <p class="dg-release-meta">macOS 14+ · Apple 芯片与 Intel · v1.1 预览版</p>
       </div>
 
-      <section class="features" aria-labelledby="features-title">
-        <h2 id="features-title">把一天的事理顺</h2>
-        <div class="feature-grid">
-          <div class="feature">
-            <span class="feature-mark feature-mark-tabs" aria-hidden="true"></span>
-            <h3>两张纸签，随手切换</h3>
-            <p>今日和明日各有一页。按住纸签可拖动整张待办，松手就能停靠到屏幕左侧或右侧。</p>
-          </div>
-          <div class="feature">
-            <span class="feature-mark feature-mark-reminder" aria-hidden="true"></span>
-            <h3>用纸团或纸飞机提醒</h3>
-            <p>纸飞机每次的航线和飞行时长都会变化。把鼠标移到飞机上，它就会悬停，单击即可打开提醒。纸团落地后也能点开。</p>
-          </div>
-          <div class="feature">
-            <span class="feature-mark feature-mark-cat" aria-hidden="true"></span>
-            <h3>做完一项，喂一次小橘</h3>
-            <p>每完成一项今日待办，就给小橘添一份猫粮。年度足迹里可以回看自己的完成记录。</p>
-          </div>
+      <figure class="dg-player" data-vernier-player data-autoplay="true" aria-label="今日待办实机演示">
+        <div class="dg-player-viewport" data-damped-stage>
+          <video class="dg-player-video is-mac" src="/assets/todaycn-demo.mp4?v=dock-flight" poster="/assets/todaycn-demo-poster.webp?v=dock-flight"
+                 width="1512" height="982" preload="metadata" muted playsinline controls
+                 aria-label="今日待办在 Mac 上的操作演示">
+            <a href="/assets/todaycn-demo.mp4?v=dock-flight">打开演示视频</a>
+          </video>
         </div>
-      </section>
 
-      <section class="install" id="install" aria-labelledby="install-title">
-        <div class="install-intro">
-          <h2 id="install-title">安装到 Mac</h2>
-          <p>清单和完成记录保存在本机。</p>
-          <a class="download-button" href="/downloads/TodayCN-1.1-universal-installer.dmg" download>
-            <span class="download-mark" aria-hidden="true"></span>
-            下载安装包 <span class="file-type">DMG · 5.4 MB</span>
-          </a>
-          <p class="release-meta"><a href="/downloads/TodayCN-1.1-universal-installer.dmg.sha256">SHA-256 校验值</a></p>
+        <div class="dg-player-deck">
+          <div class="dg-player-bar">
+            <div class="dg-player-btn-group">
+              <button type="button" class="dg-icon-btn" data-player-toggle data-state="play">
+                <span data-player-label>播放演示</span>
+              </button>
+              <a class="dg-icon-btn" data-player-fullscreen href="/assets/todaycn-demo.mp4?v=dock-flight" target="_blank" rel="noopener">全屏 ↗</a>
+            </div>
+            <div class="dg-time-readout" aria-live="off">
+              <span data-player-current>00:00.0</span>
+              <span class="dg-time-total" data-player-total>/ 00:00.0</span>
+            </div>
+          </div>
+          <div class="vernier-canvas-wrap" role="group" aria-label="拖动精密游标时间轴控制演示进度">
+            <canvas class="vernier-canvas" aria-hidden="true"></canvas>
+          </div>
+          <p class="dg-demo-status" role="status" hidden>演示暂时无法播放，<a href="/assets/todaycn-demo.mp4?v=dock-flight">打开视频</a>。</p>
         </div>
-        <div class="install-detail">
-          <ol>
-            <li>打开下载的 DMG，双击窗口里的「安装必读」。</li>
-            <li>把「今日待办」拖进「应用程序」。</li>
-            <li>从「应用程序」打开「今日待办」，在屏幕边缘找到纸签。</li>
-          </ol>
-          <p class="install-note">这个预览版尚未经过 Apple 公证，首次打开时 macOS 可能会拦截。<a href="https://support.apple.com/zh-cn/102445">查看 Apple 的说明 <span aria-hidden="true">↗</span></a></p>
+      </figure>
+    </section>
+
+    <section class="dg-section" aria-labelledby="features-title">
+      <div class="dg-section-head">
+        <h2 id="features-title">把一天的事理顺</h2>
+        <span class="dg-section-index">01 / FEATURES</span>
+      </div>
+      <div class="dg-feature-grid">
+        <div class="dg-feature-item">
+          <span class="dg-feature-num">01</span>
+          <h3>两张纸签，随手切换</h3>
+          <p>今日和明日各有一页。按住纸签可拖动整张待办，松手就能停靠到屏幕左侧或右侧。</p>
         </div>
-      </section>
-    </article>
+        <div class="dg-feature-item">
+          <span class="dg-feature-num">02</span>
+          <h3>用纸团或纸飞机提醒</h3>
+          <p>纸飞机每次的航线和飞行时长都会变化。把鼠标移到飞机上，它就会悬停，单击即可打开提醒。纸团落地后也能点开。</p>
+        </div>
+        <div class="dg-feature-item">
+          <span class="dg-feature-num">03</span>
+          <h3>做完一项，喂一次小橘</h3>
+          <p>每完成一项今日待办，就给小橘添一份猫粮。年度足迹里可以回看自己的完成记录。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dg-install" id="install" aria-labelledby="install-title">
+      <div class="dg-install-intro">
+        <h2 id="install-title">安装到 Mac</h2>
+        <p>清单和完成记录保存在本机。</p>
+        <a class="dg-btn" href="/downloads/TodayCN-1.1-universal-installer.dmg" download>
+          <span>下载安装包</span>
+          <span class="dg-btn-meta">DMG · 5.4 MB</span>
+        </a>
+        <div>
+          <a class="dg-checksum-link" href="/downloads/TodayCN-1.1-universal-installer.dmg.sha256">SHA-256 校验值 ↗</a>
+        </div>
+      </div>
+      <div>
+        <ol class="dg-install-steps">
+          <li>打开下载的 DMG，双击窗口里的「安装必读」。</li>
+          <li>把「今日待办」拖进「应用程序」。</li>
+          <li>从「应用程序」打开「今日待办」，在屏幕边缘找到纸签。</li>
+        </ol>
+        <p class="dg-install-note">这个预览版尚未经过 Apple 公证，首次打开时 macOS 可能会拦截。<a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener">查看 Apple 的说明 ↗</a></p>
+      </div>
+    </section>
+
+    <section class="dg-detail-dock-section" aria-label="快速切换产品">
+      <div class="glass-dock-deck" data-liquid-dock>
+        <div class="dock-deck-bar">
+          <span class="dock-deck-title">
+            <span class="dg-pulse-dot" aria-hidden="true"></span>
+            <span>WORKBAILEY DOCK</span>
+          </span>
+          <span class="dock-deck-telemetry">
+            <span>LENS <span class="dock-telemetry-val" data-dock-x>320.0 px</span></span>
+            <span>ACTIVE <span class="dock-telemetry-accent" data-dock-active>今日待办</span></span>
+          </span>
+        </div>
+        <div class="liquid-dock-shell">
+          <div class="liquid-dock-canvas-wrap">
+            <canvas class="liquid-dock-canvas" aria-hidden="true"></canvas>
+            <nav class="liquid-dock-links" aria-label="产品切换 Dock">
+              <a href="/" data-icon="home" data-label="作品集">作品集</a>
+              <a href="/pomu/" data-icon="pomu" data-label="pomu">pomu</a>
+              <a href="/todaycn/" data-icon="today" data-label="今日待办" aria-current="page">今日待办</a>
+              <a href="#install" data-icon="install" data-label="安装">安装</a>
+              <a href="https://github.com/aoengs" target="_blank" rel="noopener" data-icon="github" data-label="GitHub">GitHub</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="wordmark" href="/" aria-label="WorkBailey 首页">
-        <span class="brand-mark" aria-hidden="true"></span>
-        WorkBailey
+  <footer class="dg-footer">
+    <div class="container dg-footer-inner">
+      <a class="dg-brand" href="/" aria-label="WorkBailey 首页">
+        <span class="dg-brand-mark" aria-hidden="true"></span>
+        <span>WorkBailey</span>
       </a>
-      <a href="https://github.com/aoengs">GitHub @aoengs <span aria-hidden="true">↗</span></a>
+      <div class="dg-footer-links">
+        <a href="/">作品集</a>
+        <a href="/pomu/">pomu</a>
+        <a href="https://github.com/aoengs" target="_blank" rel="noopener">GitHub @aoengs <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </footer>
 </body>
