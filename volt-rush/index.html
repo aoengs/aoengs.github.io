@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b14">
+  <title>VOLT RUSH · 霓虹对决</title>
+  <link rel="icon" href="./bolt.svg">
+  <link rel="preload" href="./art/rivals.webp" as="image">
+  <link rel="stylesheet" href="./fonts/brush.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body data-phase="lobby">
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M11 4.5 5.5 9H2.7v6h2.8l5.5 4.5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 4.5 5.5 9H2.7v6h2.8l5.5 4.5zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="i-contract" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+    <symbol id="i-guide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9.25 9a2.8 2.8 0 0 1 5.55.6c0 2.1-2.8 2.05-2.8 4.1m0 3h.01"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><circle cx="9.5" cy="7.5" r="3.7"/><path d="M2.5 20c0-4.8 2.7-6 7-6s7 1.5 7 6M19 7v6m-3-3h6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8q2 0 2 2v.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><path d="M8 5H6Q3 5 2 11L1 17Q1 21 5 19L8 16h8l3 3Q23 21 23 17l-1-6q-1-6-4-6h-2l-1 1H9Z"/><path d="M5 11h4m-2-2v4m9-1h.1m2-2h.1"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3M8 21H5q-2 0-2-2v-3M3 12h18"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8Q12-.5 22 8M5.5 12Q12 6 18.5 12M9 16q3-3 6 0m-3 3h.01"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="square" d="M8 6v12m8-12v12"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15.3h8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4.5 21a7.5 7 0 0 1 15 0"/></symbol>
+    <symbol id="i-win" viewBox="0 0 24 24"><path d="M6 4h12v4q0 8-6 8T6 8Zm0 2H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v5m-4 0h8"/></symbol>
+  </svg>
+  <main id="home">
+    <div class="keyart"></div><canvas id="sparks" aria-hidden="true"></canvas>
+    <header>
+      <h1 class="logo" aria-label="VOLT RUSH"><img src="./bolt.svg" alt=""><span>VOLT<em>RUSH</em></span></h1>
+      <div class="identity"><i></i><span id="roomLabel">房间号</span><b id="room">------</b></div>
+      <nav>
+        <button class="invite" id="invite"><svg><use href="#i-add"/></svg>邀请好友</button>
+        <button class="tool" id="guide" title="玩法说明" aria-label="玩法说明"><svg><use href="#i-guide"/></svg></button>
+        <button class="tool audio" title="静音" aria-label="静音"><svg><use href="#i-audio"/></svg></button>
+        <button class="tool expand" title="全屏" aria-label="全屏"><svg><use href="#i-expand"/></svg></button>
+      </nav>
+    </header>
+    <div id="versus" aria-label="对决"><img src="./vs.svg" alt="VS"></div>
+    <section id="pair">
+      <button id="scan" title="放大二维码" aria-label="放大二维码">
+        <div class="frame"><i></i><i></i><i></i><i></i><img id="qr" alt="手柄二维码" hidden><span id="connecting">连接中</span></div>
+      </button>
+      <div id="stageCard" hidden><div>月影天台</div></div>
+      <div class="scanTitle"><svg><use href="#i-scan"/></svg><strong id="scanTitle">扫码连接手柄</strong></div>
+      <p id="hint">建议手机与电脑连接同一 Wi-Fi</p>
+    </section>
+    <section class="fighter blue" data-slot="1">
+      <div class="tag"><b>1P</b><span>RAIKEN</span></div>
+      <div class="name">雷隼</div>
+      <button class="status"><svg><use href="#i-phone"/></svg><span>等待加入</span><i></i></button>
+    </section>
+    <section class="fighter red" data-slot="2">
+      <div class="tag"><b>2P</b><span>BLAZE</span></div>
+      <div class="name">赤焰</div>
+      <button class="status"><svg><use href="#i-phone"/></svg><span>等待加入</span><i></i></button>
+    </section>
+    <section class="actions">
+      <button id="start" class="primary"><span>开始对战</span><i></i></button>
+      <button id="solo" class="alt"><svg><use href="#i-game"/></svg><span>单人练习</span><svg><use href="#i-right"/></svg></button>
+    </section>
+  </main>
+  <main id="play" hidden>
+    <canvas id="arena" width="1280" height="720" aria-label="天台擂台"></canvas>
+    <div id="inFight">
+      <button class="tool audio" title="静音" aria-label="静音"><svg><use href="#i-audio"/></svg></button>
+      <button class="tool expand" title="全屏" aria-label="全屏"><svg><use href="#i-expand"/></svg></button>
+      <button class="tool" id="pause" title="暂停 Esc" aria-label="暂停"><svg><use href="#i-pause"/></svg></button>
+    </div>
+  </main>
+  <dialog id="modal" aria-labelledby="title">
+    <button id="close" class="tool" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+    <div id="content"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#090b11">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="referrer" content="no-referrer">
+  <title>VOLT RUSH · 手机手柄</title>
+  <link rel="icon" href="./bolt.svg">
+  <link rel="stylesheet" href="./pad.css">
+  <script src="./pad.js" type="module"></script>
+</head>
+<body data-phase="connecting">
+  <header>
+    <div class="identity">
+      <b id="player">–P</b><strong id="fighter">手柄</strong>
+    </div>
+    <div class="logo" aria-label="Volt Rush"><img src="./bolt.svg" alt="">VOLT<span>RUSH</span></div>
+    <div class="tools">
+      <span id="signal" role="status">
+        <svg viewBox="0 0 20 16" fill="currentColor" aria-hidden="true"><path d="M1 11h3v4H1zm5-3h3v7H6zm5-3h3v10h-3zm5-4h3v14h-3z"/></svg>
+        <span id="latency">连接中</span>
+      </span>
+      <button id="settings" aria-label="手柄设置" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div id="stick-area">
+      <div id="stick" role="group" aria-label="方向摇杆">
+        <div class="dial"></div>
+        <button class="up" data-dir="4" aria-label="跳跃">跳</button>
+        <button class="down" data-dir="8" aria-label="下蹲">蹲</button>
+        <button class="left" data-dir="1" aria-label="向左"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="right" data-dir="2" aria-label="向右"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div id="knob"></div>
+      </div>
+    </div>
+
+    <section id="panel">
+      <div class="lobby">
+        <div class="match" aria-hidden="true">
+          <b class="side" id="p1">1P</b>
+          <i>VS</i>
+          <b class="side" id="p2">2P</b>
+        </div>
+        <strong id="status" role="status">正在连接房间</strong>
+        <button id="ready" class="action" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></svg>
+          <span>准备</span>
+        </button>
+      </div>
+      <div class="fight">
+        <strong id="round"></strong>
+        <div class="gauge hp">
+          <div><span>生命</span><b id="hp">100</b></div>
+          <div class="track"><i id="hp-bar"></i></div>
+        </div>
+        <div class="gauge power">
+          <div><span id="power-label">能量</span><b id="power">0</b></div>
+          <div class="track"><i id="power-bar"></i></div>
+        </div>
+      </div>
+      <div class="pause">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg>
+        <strong>对战暂停</strong><small>请看大屏</small>
+      </div>
+      <div class="over">
+        <strong id="result"></strong>
+        <button id="rematch" class="action">再来一局</button>
+      </div>
+      <div class="rotate">
+        <svg viewBox="0 0 24 24"><path d="M6 4h5a7 7 0 0 1 7 7m-3-3 3 3 3-3"/><rect x="2" y="11" width="13" height="9" rx="2"/></svg>
+        横过手机，操作更顺手
+      </div>
+    </section>
+
+    <div id="keys-area" role="group" aria-label="动作按键">
+      <div class="keys">
+        <button id="punch" data-key="16" aria-label="出拳"><span>拳</span></button>
+        <button id="kick" data-key="32" aria-label="出腿"><span>腿</span></button>
+        <button id="guard" data-key="64" aria-label="防御">
+          <span><svg viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-4 8-8 11-4-3-8-6-8-11V5z"/></svg>防御</span>
+        </button>
+        <button id="special" data-key="128" aria-label="必杀">
+          <span><svg viewBox="0 0 24 24"><path d="M11 1h10l-8 9h7L5 24l5-11H3Z"/></svg>必杀</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <section id="connection" role="status">
+    <img src="./bolt.svg" alt="">
+    <h1 id="message">正在连接房间</h1>
+    <p id="advice">请保持大屏在线，建议连接同一 Wi-Fi</p>
+    <button id="retry" class="action" hidden>重新连接</button>
+  </section>
+
+  <dialog aria-labelledby="settings-title">
+    <div class="title">
+      <h2 id="settings-title">手柄设置</h2>
+      <button id="close" aria-label="关闭设置"><svg viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+    </div>
+    <p>房间号 <b id="code"></b></p>
+    <div class="options">
+      <button id="vibrate" aria-pressed="true" hidden>触感反馈<i></i></button>
+      <button id="fullscreen" hidden>进入全屏</button>
+    </div>
+    <p class="info">左手拖动摇杆，斜上可跳进。右手点按出拳或出腿，按住防御，能量满格时点亮必杀。</p>
+    <button id="leave">退出房间</button>
+  </dialog>
+  <div id="impact"></div>
+</body>
+</html>
