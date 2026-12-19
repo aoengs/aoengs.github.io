@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#8bdaf7"><title>砰砰兔击队 · BUNNY OPS</title>
+<link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./quiz.css">
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head><body>
+<canvas id="world"></canvas>
+<div id="home">
+ <div class="wash"></div>
+ <header><div class="brand"><img src="./icon.svg">BUNNY OPS</div>
+ <nav><button class="round" id="sound" aria-label="声音"></button><button class="round" id="guide" aria-label="玩法说明">?</button><button class="round" id="settings" aria-label="设置" data-icon="gear"></button></nav></header>
+ <main>
+ <div class="logo"><div class="kicker"><i></i>1 V 1 &nbsp;·&nbsp; 海岛对狙<i></i></div>
+ <h1><span>砰砰</span>兔击队<em>✦</em></h1></div>
+ <div class="actions">
+ <button class="play orange" id="solo"><b data-icon="bot"></b><span>单人训练<small>挑战 AI 对手</small></span><i>›</i></button>
+ <button class="play teal" id="duo"><b data-icon="duo"></b><span>双人对战<small>手机扫码当手柄</small></span><i>›</i></button>
+ </div>
+ </main>
+ <footer><div id="timerControl">
+  <label for="quizSeconds">远程狙击 · 答题限时</label>
+  <button id="shorter" aria-label="减少一秒">−</button>
+  <input id="quizSeconds" type="number" min="1" max="60" step="1" inputmode="numeric" value="10" aria-label="答题秒数">秒
+  <button id="longer" aria-label="增加一秒">+</button>
+ </div><div class="status" id="status">连接中</div></footer>
+</div>
+<section id="hud" hidden>
+ <div id="scope"><div class="lens"><div class="ticks"></div></div></div>
+ <div id="aim"><i></i></div><div id="hit">×</div>
+ <div id="flash"></div><canvas id="fx"></canvas>
+ <div id="score"><div id="mine">0</div><div class="roundInfo"><b id="round"></b><small>先得 5 分</small></div><div id="theirs">0</div></div>
+ <button id="pause" class="round" aria-label="暂停与设置" data-icon="pause"></button>
+ <div id="notice"></div><div id="result" hidden></div>
+ <div id="weapon"><div id="ammo"></div><strong id="bullets">5</strong><span>/ 5</span><div id="bolt"></div></div>
+ <div id="hint">WASD 跑图　 E 转身　 鼠标瞄准　 左键开火　 右键开镜　 R 换弹</div>
+ <div id="touch"><div id="pad"><div>✥</div><i></i></div><button id="zoom" data-icon="scope" aria-label="开镜"></button><button id="shoot" data-icon="fire" aria-label="开火"></button><button id="reload" data-icon="reload" aria-label="换弹"></button></div>
+</section>
+<section id="screen" hidden><button id="exitScreen" class="round" aria-label="退出分屏">×</button><div id="views"></div></section>
+<div id="veil" hidden>
+ <article id="panel">
+ <button id="close" class="round" aria-label="关闭">×</button>
+ <div id="content"></div>
+ </article>
+</div>
+<div id="toast" hidden></div>
+<div id="loader"><img src="./icon.svg"><b>正在抵达珊瑚湾…</b></div>
+<script type="module" src="./client.js"></script></body></html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#102946"><title>兔击队 · 手机手柄</title>
+<link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./pad.css"><link rel="stylesheet" href="./quiz.css"></head>
+<body>
+<div id="rotateHint">
+ <article>
+  <svg viewBox="0 0 120 90" aria-hidden="true">
+   <path d="M33 72A40 40 0 0 1 91 16m0-10v12H79" />
+   <rect x="31" y="29" width="79" height="43" rx="9"/>
+   <path d="M45 51h14m-7-7v14"/><circle cx="87" cy="54" r="3"/><circle cx="96" cy="46" r="3"/>
+  </svg>
+  <h1>请横握手机</h1>
+  <p>把手机横过来，手柄就会显示。<br>如果屏幕锁定了方向，请点下方按钮。</p>
+  <button id="forceLandscape">手动切换横屏</button>
+ </article>
+</div>
+<div id="landscape">
+<main id="console">
+ <header><div id="role"><img src="./icon.svg"><strong id="player">连接中</strong></div><div id="round"></div><div id="lights"><span id="score"></span><button id="config" aria-label="手柄设置"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></svg></button></div></header>
+ <section id="left">
+  <button id="zoom"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v7m0 8v7M1 12h7m8 0h7"/></svg><span>开镜</span></button>
+  <div id="slider"><b>‹</b><i id="knob">✥</i><b>›</b></div>
+  <small>全向移动</small>
+ </section>
+ <section id="look">
+  <div id="aimZone"><svg viewBox="0 0 32 32"><path d="M16 1v30M1 16h30M12 5l4-4 4 4M12 27l4 4 4-4M5 12l-4 4 4 4M27 12l4 4-4 4"/></svg><strong>滑动瞄准</strong><small>看电脑屏幕</small></div>
+  <div id="finger" hidden></div>
+  <button id="center">回正</button><button id="reverse">转身</button>
+  <button id="reload"><svg viewBox="0 0 24 24"><path d="M20 9A8.4 8.4 0 1 0 20 15M20 3v6h-6"/></svg>换弹</button>
+  <button id="fire"><svg viewBox="0 0 24 24"><path d="M3 16 14 5q3-3 8-3 0 5-3 8L8 21Zm7-7 5 5M2 19l3 3"/></svg>开火</button>
+ </section>
+ <footer><span id="ammo">● ● ● ● ●</span><strong id="message">正在连接</strong><small id="room"></small></footer>
+</main>
+<div id="cover">
+ <article>
+  <div id="tag">BUNNY OPS</div>
+  <h1 id="title">连接手柄中…</h1>
+  <p id="desc"></p>
+  <button id="ready" hidden>准备</button>
+  <button id="retry" hidden>重新连接</button>
+ </article>
+</div>
+<div id="tuning" hidden>
+ <article>
+  <h2>手柄设置</h2>
+  <label>瞄准灵敏度 <output id="sv"></output><input type="range" min="35" max="200" step="5" id="sens"></label>
+  <label>开镜灵敏度 <output id="av"></output><input type="range" min="25" max="150" id="ads"></label>
+  <button id="done">继续对战</button>
+  <button id="quit">断开手柄</button>
+ </article>
+</div>
+</div>
+<script type="module" src="./pad.js"></script></body></html>
