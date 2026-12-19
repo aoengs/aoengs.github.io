@@ -13,6 +13,13 @@
   <link rel="canonical" href="https://aoengs.github.io/">
   <link rel="icon" type="image/png" href="/assets/todaycn-icon.png">
   <link rel="stylesheet" href="/assets/dinggao.css?v=dg-2">
+  <style>
+    #volt-rush .dg-app-icon { padding: 5px; background: var(--bg-dark); }
+    #volt-rush .dg-card-desc { text-wrap: balance; }
+    @media (max-width: 440px) {
+      .dg-nav .volt-rush-nav { display: none; }
+    }
+  </style>
   <script type="module" src="/assets/dinggao-motion.js?v=dg-2"></script>
   <title>WorkBailey · Mac 应用作品集</title>
 </head>
@@ -29,6 +36,7 @@
         <a href="#products" aria-current="page">作品</a>
         <a href="/pomu/">pomu</a>
         <a href="/todaycn/">今日待办</a>
+        <a class="volt-rush-nav" href="/volt-rush/">VOLT RUSH</a>
         <a href="https://github.com/aoengs" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -40,7 +48,7 @@
       <p class="dg-home-sub">从屏幕边的一张待办纸笺，到住在桌面上的一只小精灵。</p>
     </section>
 
-    <section class="dg-products" id="products" aria-label="Mac 应用列表">
+    <section class="dg-products" id="products" aria-label="作品列表">
       <article class="dg-card" id="pomu" aria-labelledby="pomu-title">
         <div class="dg-card-copy">
           <div>
@@ -112,6 +120,39 @@
             </p>
           </div>
         </div>
+      </article>
+
+      <article class="dg-card" id="volt-rush" aria-labelledby="volt-rush-title">
+        <div class="dg-card-copy">
+          <div>
+            <div class="dg-app-id">
+              <img class="dg-app-icon" src="/volt-rush/bolt.svg" width="40" height="40" alt="">
+              <span class="dg-app-category">街机格斗</span>
+            </div>
+            <div class="dg-card-body">
+              <h2 class="is-latin" id="volt-rush-title"><a href="/volt-rush/">VOLT RUSH</a></h2>
+              <p class="dg-card-desc">电脑当大屏，两部手机扫码变手柄。约好友对战，或先来一局单人练习。</p>
+            </div>
+          </div>
+
+          <div class="dg-card-foot">
+            <div class="dg-actions">
+              <a class="dg-btn" href="/volt-rush/">开始游戏 <span class="dg-btn-arrow" aria-hidden="true">↗</span></a>
+            </div>
+            <p class="dg-version-line">
+              <span>网页游戏</span>
+              <span aria-hidden="true">·</span>
+              <span>无需安装</span>
+            </p>
+          </div>
+        </div>
+
+        <a class="dg-theater" data-damped-stage href="/volt-rush/" aria-label="打开 VOLT RUSH 格斗游戏">
+          <div class="dg-theater-frame is-16-9">
+            <video src="/volt-rush/demo.mp4" poster="/volt-rush/art/rivals.webp"
+                   width="1280" height="720" data-viewport-play loop muted playsinline preload="none" tabindex="-1"></video>
+          </div>
+        </a>
       </article>
     </section>
   </main>
